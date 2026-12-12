@@ -3,246 +3,837 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tahidur Rahman — Mobile, Web, AI Automation &amp; Video Pipeline Developer</title>
-  <meta name="description" content="Tahidur Rahman — Mobile & Web Developer (React Native, Flutter, Next.js), AI & Workflow Automation Specialist, and Programmatic AI Video Builder. 5.0/5 across 70 Fiverr reviews, 100% Upwork Job Success." />
+  <title>Tahidur Rahman — Mobile, Web, AI Automation &amp; Video Developer</title>
+  <meta name="description" content="Tahidur Rahman — AI-Accelerated Mobile & Web Developer (React Native, Flutter, Next.js), AI & Workflow Automation Specialist, and Programmatic AI Video Builder." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --ink: #111827;
-      --body: #374151;
-      --muted: #6B7280;
-      --bg: #FFFFFF;
-      --card: #F9FAFB;
-      --border: #E5E7EB;
-      --accent: #0F172A;
+      --bg: #05070E;
+      --bg-card: rgba(13, 19, 34, 0.62);
+      --bg-card-hover: rgba(18, 27, 48, 0.78);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-hi: rgba(45, 212, 191, 0.45);
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --dim: #64748B;
+      --teal: #2DD4BF;
+      --indigo: #818CF8;
+      --glow: rgba(45, 212, 191, 0.18);
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Avenir Next", Inter, Roboto, sans-serif;
-      color: var(--ink);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg);
+      color: var(--text);
       line-height: 1.6;
+      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
-    .wrap { max-width: 1020px; margin: 0 auto; padding: 48px 22px 72px; }
-    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; padding-bottom: 28px; border-bottom: 1px solid var(--border); }
-    .hero-left { max-width: 660px; }
-    h1 { font-size: clamp(28px, 4vw, 38px); letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 8px; }
-    .subtitle { font-size: 16px; font-weight: 600; color: var(--body); margin-bottom: 10px; }
-    .bio { font-size: 15px; color: var(--muted); max-width: 620px; }
-    .avatar { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; border: 2px solid var(--border); }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+
+    /* Full-screen Three.js 3D WebGL Canvas */
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Subtle ambient gradient vignette for text contrast */
+    .vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 75% 25%, rgba(45, 212, 191, 0.08), transparent 45%),
+        radial-gradient(circle at 20% 75%, rgba(129, 140, 248, 0.08), transparent 50%),
+        linear-gradient(180deg, rgba(5, 7, 14, 0.25) 0%, rgba(5, 7, 14, 0.72) 100%);
+    }
+
+    /* Glass Navigation Bar */
+    nav {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      width: min(1060px, calc(100% - 28px));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(10, 15, 28, 0.72);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+    }
+    .nav-brand img {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--border-hi);
+    }
+    .nav-links { display: flex; align-items: center; gap: 22px; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--teal), var(--indigo));
+      color: #041016 !important;
+      font-weight: 700 !important;
+      font-size: 13px !important;
+      box-shadow: 0 0 24px rgba(45, 212, 191, 0.28);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 0 32px rgba(45, 212, 191, 0.45); }
+
+    /* Main Content Container */
+    main { position: relative; z-index: 2; max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+
+    /* Hero Section */
+    .hero {
+      min-height: 94vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-top: 96px;
+      padding-bottom: 40px;
+      max-width: 720px;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(45, 212, 191, 0.1);
+      border: 1px solid rgba(45, 212, 191, 0.32);
+      color: var(--teal);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      margin-bottom: 22px;
+    }
+    .pulse {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--teal);
+      box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.7);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.7); }
+      70% { box-shadow: 0 0 0 9px rgba(45, 212, 191, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(45, 212, 191, 0); }
+    }
+    h1 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(38px, 6vw, 66px);
+      font-weight: 700;
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+    }
+    .grad-text {
+      background: linear-gradient(135deg, #FFFFFF 15%, var(--teal) 60%, var(--indigo) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-desc {
+      font-size: clamp(15.5px, 2vw, 18px);
+      color: var(--muted);
+      max-width: 610px;
+      margin-bottom: 30px;
+    }
+    .hero-desc strong { color: var(--text); font-weight: 600; }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 40px; }
     .btn {
-      display: inline-block; padding: 9px 16px; border-radius: 6px; font-size: 13.5px; font-weight: 600;
-      text-decoration: none; border: 1px solid var(--ink); color: var(--ink); transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      backdrop-filter: blur(12px);
+      transition: all 0.2s ease;
     }
-    .btn.primary { background: var(--ink); color: #fff; }
-    .btn.primary:hover { background: #1F2937; }
-    .btn:hover { background: var(--card); }
-    .stats {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-      gap: 12px; margin: 28px 0 40px;
+    .btn:hover { border-color: var(--border-hi); background: var(--bg-card-hover); transform: translateY(-2px); }
+    .btn.primary {
+      background: linear-gradient(135deg, var(--teal), var(--indigo));
+      color: #041016;
+      border: none;
+      font-weight: 700;
+      box-shadow: 0 8px 30px rgba(45, 212, 191, 0.25);
     }
-    .stat { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; }
-    .stat strong { display: block; font-size: 20px; color: var(--ink); }
-    .stat span { font-size: 12.5px; color: var(--muted); }
-    h2 { font-size: 14px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 40px 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
-    .services { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
-    .svc { border: 1px solid var(--border); border-radius: 8px; padding: 16px; background: #fff; }
-    .svc h3 { font-size: 15px; margin-bottom: 6px; }
-    .svc p { font-size: 13.5px; color: var(--muted); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+    .btn.primary:hover { box-shadow: 0 12px 38px rgba(45, 212, 191, 0.42); }
+
+    /* Trust Metric Strip */
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+    }
+    .metric {
+      padding: 16px;
+      border-radius: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+    }
+    .metric strong {
+      display: block;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 24px;
+      color: var(--text);
+      line-height: 1.15;
+    }
+    .metric span { font-size: 12px; color: var(--muted); }
+
+    /* Section Headers */
+    section { padding: 72px 0 24px; }
+    .sec-kicker {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--teal);
+      margin-bottom: 8px;
+    }
+    .sec-title {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(26px, 3.6vw, 38px);
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+    .sec-sub { color: var(--muted); max-width: 600px; margin-bottom: 28px; font-size: 15px; }
+
+    /* Filter Pills */
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+    .filter-btn {
+      padding: 7px 15px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      border-color: var(--teal);
+      color: var(--teal);
+      background: rgba(45, 212, 191, 0.1);
+    }
+
+    /* 3D Tilt Project Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 20px;
+      perspective: 1200px;
+    }
     .card {
-      border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: #fff;
-      display: flex; flex-direction: column;
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out, border-color 0.25s ease, box-shadow 0.25s ease;
+      display: flex;
+      flex-direction: column;
     }
-    .card img { width: 100%; height: 195px; object-fit: cover; background: var(--card); border-bottom: 1px solid var(--border); }
-    .card-body { padding: 16px; flex: 1; display: flex; flex-direction: column; }
-    .card-body h3 { font-size: 15.5px; margin-bottom: 4px; }
-    .tag { font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 8px; }
-    .card-body p { font-size: 13.5px; color: var(--body); margin-bottom: 12px; flex: 1; }
-    .links { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12.5px; }
-    .links a { color: var(--ink); font-weight: 600; text-decoration: underline; }
-    .systems { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
-    .sys { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 16px; }
-    .sys h3 { font-size: 15px; margin-bottom: 4px; }
-    .sys p { font-size: 13.5px; color: var(--body); margin-bottom: 10px; }
+    .card:hover {
+      border-color: var(--border-hi);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55), 0 0 32px rgba(45, 212, 191, 0.1);
+    }
+    .card-glare {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s;
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(45, 212, 191, 0.16), transparent 55%);
+    }
+    .card:hover .card-glare { opacity: 1; }
+    .card-media {
+      position: relative;
+      height: 205px;
+      overflow: hidden;
+      background: #0B1120;
+      border-bottom: 1px solid var(--border);
+    }
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+    .card:hover .card-media img { transform: scale(1.05); }
+    .badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(5, 7, 14, 0.78);
+      border: 1px solid var(--border);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      color: var(--teal);
+      backdrop-filter: blur(8px);
+    }
+    .card-body { padding: 20px; flex: 1; display: flex; flex-direction: column; }
+    .card-body h3 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+    .card-body p { font-size: 13.8px; color: var(--muted); margin-bottom: 16px; flex: 1; }
+    .card-links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .card-links a {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+      padding: 5px 11px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      transition: all 0.2s;
+    }
+    .card-links a:hover { border-color: var(--teal); color: var(--teal); }
+
+    /* Services & CV Grid */
+    .svc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .glass-box {
+      padding: 22px;
+      border-radius: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .glass-box:hover { border-color: var(--border-hi); transform: translateY(-3px); }
+    .glass-box h3 { font-family: "Space Grotesk", sans-serif; font-size: 17px; margin-bottom: 8px; }
+    .glass-box p { font-size: 13.8px; color: var(--muted); margin-bottom: 14px; }
+
+    /* Booking / Quick Quote Panel */
+    .book-panel {
+      margin-top: 20px;
+      padding: 34px;
+      border-radius: 22px;
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.82), rgba(10, 25, 38, 0.78));
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      backdrop-filter: blur(20px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    }
+    .book-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .quote-form { display: flex; flex-direction: column; gap: 12px; }
+    .quote-form select, .quote-form input, .quote-form textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(5, 7, 14, 0.72);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+    .quote-form select:focus, .quote-form input:focus, .quote-form textarea:focus {
+      border-color: var(--teal);
+    }
+
     footer {
-      margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--border);
-      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--muted);
+      margin-top: 64px;
+      padding: 28px 0 48px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 13px;
+      color: var(--dim);
     }
-    footer a { color: var(--ink); text-decoration: underline; }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--teal); }
+
+    /* Reveal animation */
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 760px) {
+      .nav-links a:not(.nav-cta) { display: none; }
+      .book-grid { grid-template-columns: 1fr; }
+      .book-panel { padding: 24px 18px; }
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div class="hero-left">
-        <h1>Tahidur Rahman</h1>
-        <div class="subtitle">Mobile &amp; Web Developer · AI &amp; Workflow Automation Specialist · AI Video Builder</div>
-        <p class="bio">
-          I help startups, solo founders, and small teams ship iOS, Android, and web apps faster—plus custom AI agents,
-          Chrome extensions, and automated video pipelines—combining 4+ years of production experience with AI-accelerated workflows.
-        </p>
-        <div class="cta-row">
-          <a class="btn primary" href="mailto:mdtahidurrahman20@gmail.com">Email Me</a>
-          <a class="btn" href="https://wa.me/8801869665824" target="_blank" rel="noopener">WhatsApp</a>
-          <a class="btn" href="https://github.com/Tahidur-Rahman" target="_blank" rel="noopener">GitHub (84 Repos)</a>
-          <a class="btn" href="https://www.linkedin.com/in/tahidur-rahman/" target="_blank" rel="noopener">LinkedIn</a>
-          <a class="btn" href="https://www.fiverr.com/tahidur__rahman?public_mode=true" target="_blank" rel="noopener">Fiverr (5.0/5)</a>
-          <a class="btn" href="https://www.upwork.com/freelancers/~0172768fad6c6495e4" target="_blank" rel="noopener">Upwork (100% JSS)</a>
-        </div>
-      </div>
-      <img class="avatar" src="img/tahidur-profile-photo.png" alt="Tahidur Rahman" />
-    </header>
+  <canvas id="bg-canvas"></canvas>
+  <div class="vignette"></div>
 
-    <section class="stats">
-      <div class="stat"><strong>4+ Years</strong><span>Production iOS, Android &amp; Web</span></div>
-      <div class="stat"><strong>5.0 / 5.0</strong><span>70 Fiverr Reviews · 1-hr Response</span></div>
-      <div class="stat"><strong>100% JSS</strong><span>Upwork Verified Job Success</span></div>
-      <div class="stat"><strong>~40% Faster</strong><span>Enterprise CMS Deploys (CatalystXL)</span></div>
-      <div class="stat"><strong>54+ Shorts</strong><span>Published via AI Video Studio</span></div>
-    </section>
+  <nav>
+    <a class="nav-brand" href="#">
+      <img src="img/tahidur-profile-photo.png" alt="Tahidur Rahman" />
+      <span>Tahidur Rahman</span>
+    </a>
+    <div class="nav-links">
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="#cvs">1-Page CVs</a>
+      <a href="#book" class="nav-cta">Book 15-Min Call</a>
+    </div>
+  </nav>
 
-    <h2>What I Build</h2>
-    <section class="services">
-      <div class="svc">
-        <h3>Mobile &amp; Web Apps</h3>
-        <p>React Native, Flutter, Kotlin, SwiftUI, React/Next.js, Node.js, Firebase, Supabase, Stripe, and App Store / Google Play launches.</p>
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="status-pill"><span class="pulse"></span> Available for Remote Projects · 1-hr Avg Response</div>
+      <h1>Building <span class="grad-text">Mobile Apps, AI Agents &amp; Video Systems</span> That Ship Fast.</h1>
+      <p class="hero-desc">
+        I'm <strong>Tahidur Rahman</strong> — a Mobile &amp; Web Developer, AI Automation Specialist, and AI Video Pipeline Builder.
+        I pair <strong>4+ years of production delivery</strong> (including US Fortune 500 &amp; sports apps) with AI-accelerated workflows to turn founder ideas into live products without agency bloat.
+      </p>
+      <div class="btn-row">
+        <a class="btn primary" href="#book">Book a 15-Min Call →</a>
+        <a class="btn" href="#work">Explore Live Work</a>
+        <a class="btn" href="https://github.com/Tahidur-Rahman" target="_blank" rel="noopener">GitHub (84 Repos)</a>
+        <a class="btn" href="https://www.fiverr.com/tahidur__rahman?public_mode=true" target="_blank" rel="noopener">Fiverr 5.0/5</a>
+        <a class="btn" href="https://www.upwork.com/freelancers/~0172768fad6c6495e4" target="_blank" rel="noopener">Upwork 100%</a>
       </div>
-      <div class="svc">
-        <h3>AI &amp; Workflow Automation</h3>
-        <p>OpenAI/Gemini/Claude agents, Chrome Manifest V3 extensions, Voice AI receptionists, MCP servers, and CRM/lead-gen pipelines.</p>
-      </div>
-      <div class="svc">
-        <h3>Programmatic AI Video</h3>
-        <p>Python, FFmpeg, Remotion, Whisper captions, Kokoro/ElevenLabs TTS, and automated multi-channel Shorts/Reels studios.</p>
-      </div>
-      <div class="svc">
-        <h3>App Rescues &amp; Tech Support</h3>
-        <p>Fast bug fixes, Xcode/Gradle/Adalo rescues, App Store rejection resolution, QA audits, and ongoing technical support.</p>
+
+      <div class="metrics">
+        <div class="metric"><strong>4+ Years</strong><span>iOS, Android &amp; Web</span></div>
+        <div class="metric"><strong>5.0 / 5.0</strong><span>70 Fiverr Reviews</span></div>
+        <div class="metric"><strong>100% JSS</strong><span>Upwork Job Success</span></div>
+        <div class="metric"><strong>~40% Faster</strong><span>CatalystXL AI CMS</span></div>
+        <div class="metric"><strong>54+ Shorts</strong><span>Live on @maptalestv</span></div>
       </div>
     </section>
 
-    <h2>Selected Shipped Apps &amp; Client Work</h2>
-    <section class="grid">
-      <article class="card">
-        <img src="img/indianapolis-motor-speedway.png" alt="Indianapolis Motor Speedway App" />
-        <div class="card-body">
-          <h3>Indianapolis Motor Speedway</h3>
-          <div class="tag">React Native · Ticketing · Maps · CatalystXL (USA)</div>
-          <p>Official US race-weekend fan app with digital ticketing, interactive track maps, mobile ordering, and push alerts (4.4/5, 1.3K+ App Store reviews).</p>
-          <div class="links">
-            <a href="https://apps.apple.com/us/app/indianapolis-motor-speedway/id646494809" target="_blank" rel="noopener">App Store</a>
-          </div>
-        </div>
-      </article>
+    <!-- SELECTED WORK -->
+    <section id="work" class="reveal">
+      <div class="sec-kicker">// Shipped Production Work</div>
+      <h2 class="sec-title">Live Apps, AI Systems &amp; Video Studios</h2>
+      <p class="sec-sub">Every project below is live in production or actively deployed—hover cards to inspect in 3D, or filter by category.</p>
 
-      <article class="card">
-        <img src="img/detroit-grand-prix.png" alt="Detroit Grand Prix App" />
-        <div class="card-body">
-          <h3>Detroit Grand Prix</h3>
-          <div class="tag">React Native · Live Updates · CatalystXL (USA)</div>
-          <p>Official cross-platform race-weekend guide featuring schedules, tickets, venue navigation, and live notifications.</p>
-          <div class="links">
-            <a href="https://apps.apple.com/us/app/detroit-gp/id1669570708" target="_blank" rel="noopener">App Store</a>
-            <a href="https://play.google.com/store/apps/details?id=com.catalystxl.detroitgp&hl=en" target="_blank" rel="noopener">Google Play</a>
-          </div>
-        </div>
-      </article>
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">All Work</button>
+        <button class="filter-btn" data-filter="mobile">Mobile Apps</button>
+        <button class="filter-btn" data-filter="ai">AI &amp; Automation</button>
+        <button class="filter-btn" data-filter="video">AI Video &amp; Tools</button>
+      </div>
 
-      <article class="card">
-        <img src="img/munched-ingredient-ai.png" alt="Munched AI Nutrition App" />
-        <div class="card-body">
-          <h3>Munched — AI Nutrition Scanner</h3>
-          <div class="tag">React Native · AI Insights · Barcode Scanner</div>
-          <p>AI-powered food-label scanner delivering personalized product health ratings, meal ideas, and daily habit tracking.</p>
-          <div class="links">
-            <a href="https://munchedapp.com/" target="_blank" rel="noopener">Website</a>
-            <a href="https://apps.apple.com/sg/app/munched-better-bites/id6740371125" target="_blank" rel="noopener">App Store</a>
-            <a href="https://play.google.com/store/apps/details?id=com.munchedapp.munched" target="_blank" rel="noopener">Google Play</a>
+      <div class="grid" id="project-grid">
+        <article class="card tilt" data-cat="mobile">
+          <div class="card-glare"></div>
+          <div class="card-media">
+            <img src="img/indianapolis-motor-speedway.png" alt="Indianapolis Motor Speedway App" loading="lazy" />
+            <span class="badge">React Native · 4.4/5 (1.3K+)</span>
           </div>
-        </div>
-      </article>
+          <div class="card-body">
+            <h3>Indianapolis Motor Speedway &amp; Detroit GP</h3>
+            <p>Official US race-weekend fan apps (via CatalystXL) handling digital tickets, interactive track maps, mobile ordering, and live notifications.</p>
+            <div class="card-links">
+              <a href="https://apps.apple.com/us/app/indianapolis-motor-speedway/id646494809" target="_blank" rel="noopener">IMS iOS ↗</a>
+              <a href="https://apps.apple.com/us/app/detroit-gp/id1669570708" target="_blank" rel="noopener">Detroit GP ↗</a>
+            </div>
+          </div>
+        </article>
 
-      <article class="card">
-        <img src="img/real-estate-pro.png" alt="Real Estate & Multi-App Platforms" />
-        <div class="card-body">
-          <h3>BAFA 3-App Suite &amp; Kër gi</h3>
-          <div class="tag">Flutter · Node.js · Firebase · Google Maps</div>
-          <p>Three-app local commerce &amp; delivery ecosystem (Customer, Vendor, Courier) plus Kër gi real-estate map/CRM platform in Senegal.</p>
-          <div class="links">
-            <a href="https://www.bafa.sn/" target="_blank" rel="noopener">BAFA Site</a>
-            <a href="https://apps.apple.com/kz/app/bafa/id6762188171" target="_blank" rel="noopener">BAFA iOS</a>
-            <a href="https://apps.apple.com/kz/app/k%C3%ABr-gi/id6762211277" target="_blank" rel="noopener">Kër gi iOS</a>
+        <article class="card tilt" data-cat="mobile ai">
+          <div class="card-glare"></div>
+          <div class="card-media">
+            <img src="img/munched-ingredient-ai.png" alt="Munched AI Nutrition Scanner" loading="lazy" />
+            <span class="badge">React Native · OpenAI · Scanner</span>
           </div>
-        </div>
-      </article>
+          <div class="card-body">
+            <h3>Munched — AI Nutrition Scanner</h3>
+            <p>AI food-label scanner that decodes barcodes and ingredients into personalized health scores, meal ideas, and daily habit tracking.</p>
+            <div class="card-links">
+              <a href="https://munchedapp.com/" target="_blank" rel="noopener">Website ↗</a>
+              <a href="https://apps.apple.com/sg/app/munched-better-bites/id6740371125" target="_blank" rel="noopener">App Store ↗</a>
+              <a href="https://play.google.com/store/apps/details?id=com.munchedapp.munched" target="_blank" rel="noopener">Google Play ↗</a>
+            </div>
+          </div>
+        </article>
 
-      <article class="card">
-        <img src="img/zeitlaufe-audio-guide.png" alt="Zeitläufe GPS Audio Guide" />
-        <div class="card-body">
-          <h3>Zeitläufe &amp; Helpkey</h3>
-          <div class="tag">React Native · GPS Audio · Offline-First</div>
-          <p>German GPS historical audio-walk app (2x 5.0/5 Upwork contracts) and Helpkey offline multilingual emergency safety app.</p>
-          <div class="links">
-            <a href="https://apkpure.com/zeitlaufe/com.zeitlaufe.app" target="_blank" rel="noopener">Zeitläufe</a>
-            <a href="https://apps.apple.com/kz/app/helpkey/id6753278721" target="_blank" rel="noopener">Helpkey iOS</a>
+        <article class="card tilt" data-cat="mobile">
+          <div class="card-glare"></div>
+          <div class="card-media">
+            <img src="img/real-estate-pro.png" alt="BAFA 3-App Suite and Ker gi" loading="lazy" />
+            <span class="badge">Flutter · Node.js · 3-App Suite</span>
           </div>
-        </div>
-      </article>
+          <div class="card-body">
+            <h3>BAFA Commerce Ecosystem &amp; Kër gi</h3>
+            <p>Interconnected Customer, Vendor, and Delivery Courier Flutter apps powering 30-min local delivery + Kër gi geospatial real-estate app.</p>
+            <div class="card-links">
+              <a href="https://www.bafa.sn/" target="_blank" rel="noopener">BAFA Site ↗</a>
+              <a href="https://apps.apple.com/kz/app/bafa/id6762188171" target="_blank" rel="noopener">BAFA iOS ↗</a>
+              <a href="https://apps.apple.com/kz/app/k%C3%ABr-gi/id6762211277" target="_blank" rel="noopener">Kër gi iOS ↗</a>
+            </div>
+          </div>
+        </article>
 
-      <article class="card">
-        <img src="img/adalo-one-thing-devotional.png" alt="ONE THING Adalo App Rescue" />
-        <div class="card-body">
-          <h3>ONE | THING &amp; Enterprise Apps</h3>
-          <div class="tag">Adalo No-Code Rescue · CBIZ · Karv Cayman</div>
-          <p>Two-phase Adalo database/QA rescue with formal verification reports, plus Karv Cayman (iOS fitness), CBIZ Solutions, and National Business League.</p>
-          <div class="links">
-            <a href="https://apps.apple.com/ca/app/karv-cayman/id6745929344" target="_blank" rel="noopener">Karv Cayman iOS</a>
-            <a href="https://catalystxl.com" target="_blank" rel="noopener">CatalystXL</a>
+        <article class="card tilt" data-cat="video ai">
+          <div class="card-glare"></div>
+          <div class="card-media">
+            <img src="img/detroit-grand-prix.png" alt="MapTales TV & PromptMotion AI Video Studio" loading="lazy" />
+            <span class="badge">Python · FFmpeg · Remotion · 54+ Shorts</span>
           </div>
-        </div>
-      </article>
+          <div class="card-body">
+            <h3>MapTales TV &amp; PromptMotion Studio</h3>
+            <p>Code-driven AI video factory with 5-DOF satellite shaders, Kokoro TTS, Whisper sync, and Chrome auto-publisher running 9+ channels.</p>
+            <div class="card-links">
+              <a href="https://www.youtube.com/@maptalestv" target="_blank" rel="noopener">@maptalestv ↗</a>
+              <a href="https://www.youtube.com/shorts/UiXC7SSgI2U" target="_blank" rel="noopener">Snake Island ↗</a>
+              <a href="https://www.facebook.com/VastCount/" target="_blank" rel="noopener">VastCount ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card tilt" data-cat="ai video">
+          <div class="card-glare"></div>
+          <div class="card-media">
+            <img src="img/zeitlaufe-audio-guide.png" alt="AI Agents, Voice AI & Edising" loading="lazy" />
+            <span class="badge">Python · Gemini · Chrome MV3</span>
+          </div>
+          <div class="card-body">
+            <h3>Orchestrator, Kotha AI &amp; Edising</h3>
+            <p>Multi-agent macOS desktop supervisor, Bengali Voice AI phone receptionist (Twilio/SIP), FB Lead Radar, and Edising desktop video clipper.</p>
+            <div class="card-links">
+              <a href="https://edising.pages.dev/" target="_blank" rel="noopener">Edising ↗</a>
+              <a href="https://github.com/Tahidur-Rahman/Better-Prompt" target="_blank" rel="noopener">Better-Prompt ↗</a>
+              <a href="https://github.com/Tahidur-Rahman/TwinklyFlutter" target="_blank" rel="noopener">TwinklyFlutter ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card tilt" data-cat="mobile">
+          <div class="card-glare"></div>
+          <div class="card-media">
+            <img src="img/adalo-one-thing-devotional.png" alt="Adalo Rescue, Helpkey & Karv Cayman" loading="lazy" />
+            <span class="badge">Adalo · Offline-First · QA Rescue</span>
+          </div>
+          <div class="card-body">
+            <h3>ONE | THING Rescue, Helpkey &amp; Karv Cayman</h3>
+            <p>Rapid Adalo database/QA rescue with formal reports, Helpkey offline European emergency app, and Karv Cayman fitness subscription app.</p>
+            <div class="card-links">
+              <a href="https://apps.apple.com/kz/app/helpkey/id6753278721" target="_blank" rel="noopener">Helpkey iOS ↗</a>
+              <a href="https://apps.apple.com/ca/app/karv-cayman/id6745929344" target="_blank" rel="noopener">Karv Cayman ↗</a>
+              <a href="https://apkpure.com/zeitlaufe/com.zeitlaufe.app" target="_blank" rel="noopener">Zeitläufe ↗</a>
+            </div>
+          </div>
+        </article>
+      </div>
     </section>
 
-    <h2>AI Automation &amp; Programmatic Video Systems</h2>
-    <section class="systems">
-      <div class="sys">
-        <h3>MapTales TV &amp; video-studio (Studio Pro)</h3>
-        <p>Built a Python + FFmpeg + 5-DOF satellite + Kokoro TTS + Whisper documentary engine from scratch—54+ Shorts live on YouTube plus MapTales Bangla TV &amp; VastCount.</p>
-        <div class="links">
-          <a href="https://www.youtube.com/@maptalestv" target="_blank" rel="noopener">@maptalestv</a>
-          <a href="https://www.youtube.com/shorts/UiXC7SSgI2U" target="_blank" rel="noopener">Snake Island</a>
-          <a href="https://www.facebook.com/VastCount/" target="_blank" rel="noopener">VastCount</a>
+    <!-- SERVICES -->
+    <section id="services" class="reveal">
+      <div class="sec-kicker">// How I Help Founders</div>
+      <h2 class="sec-title">Focused Services Built for Speed</h2>
+      <div class="svc-grid">
+        <div class="glass-box">
+          <h3>Mobile &amp; Web MVPs</h3>
+          <p>React Native, Flutter, Kotlin, SwiftUI, Next.js, Node.js, Firebase &amp; Supabase—from architecture through App Store &amp; Play launch.</p>
+        </div>
+        <div class="glass-box">
+          <h3>AI Agents &amp; Automation</h3>
+          <p>Custom OpenAI/Gemini/Claude workflows, Manifest V3 Chrome extensions, Voice AI phone receptionists, and automated CRM/lead pipelines.</p>
+        </div>
+        <div class="glass-box">
+          <h3>Programmatic AI Video</h3>
+          <p>Automated Shorts/Reels pipelines with Python, FFmpeg, Remotion, Whisper synced captions, AI narration, and `-14 LUFS` mastering.</p>
+        </div>
+        <div class="glass-box">
+          <h3>Fast Rescues &amp; Tech Support</h3>
+          <p>Stuck on Xcode/Gradle builds, App Store rejections, Adalo DB bugs, or need a reliable technical support / QA partner? Fixed fast.</p>
         </div>
       </div>
+    </section>
 
-      <div class="sys">
-        <h3>PromptMotion &amp; Edising</h3>
-        <p>Remotion/TypeScript prompt-driven video studio with Chrome auto-publisher across 9+ channels, plus Edising commercial Windows/macOS video clipper (1,700+ sites).</p>
-        <div class="links">
-          <a href="https://edising.pages.dev/" target="_blank" rel="noopener">edising.pages.dev</a>
-          <a href="https://github.com/Tahidur-Rahman/Edising" target="_blank" rel="noopener">GitHub</a>
+    <!-- SPECIALIZED 1-PAGE CVS -->
+    <section id="cvs" class="reveal">
+      <div class="sec-kicker">// Tailored 1-Page Resumes</div>
+      <h2 class="sec-title">Download a Specialized 1-Page CV</h2>
+      <div class="svc-grid">
+        <div class="glass-box">
+          <h3>Mobile &amp; Web Developer CV</h3>
+          <p>React Native, Flutter, Kotlin, SwiftUI, Next.js, Node.js &amp; live App Store / Google Play links.</p>
+          <a class="btn" href="cv/Tahidur_Rahman_Mobile_Web_Developer_CV.pdf" target="_blank">Open PDF ↗</a>
+        </div>
+        <div class="glass-box">
+          <h3>AI &amp; Automation Specialist CV</h3>
+          <p>Multi-agent systems, Voice AI, Chrome MV3 extensions, MCP servers &amp; workflow automation.</p>
+          <a class="btn" href="cv/Tahidur_Rahman_AI_Automation_Specialist_CV.pdf" target="_blank">Open PDF ↗</a>
+        </div>
+        <div class="glass-box">
+          <h3>AI Video Specialist CV</h3>
+          <p>Python/FFmpeg documentary pipelines, Remotion studios, `@maptalestv` (54+ Shorts) &amp; Edising.</p>
+          <a class="btn" href="cv/Tahidur_Rahman_AI_Video_Specialist_CV.pdf" target="_blank">Open PDF ↗</a>
         </div>
       </div>
+    </section>
 
-      <div class="sys">
-        <h3>AI Agents, Voice AI &amp; Chrome Extensions</h3>
-        <p>Standalone macOS multi-agent supervisor (Orchestrator), Bengali Voice AI phone receptionist (Kotha AI), FB Lead Radar, LinkedIn Client Helper, and public repos.</p>
-        <div class="links">
-          <a href="https://github.com/Tahidur-Rahman/TwinklyFlutter" target="_blank" rel="noopener">TwinklyFlutter</a>
-          <a href="https://github.com/Tahidur-Rahman/Better-Prompt" target="_blank" rel="noopener">Better-Prompt</a>
+    <!-- BOOK A 15-MIN CALL / QUICK QUOTE (OPTION C) -->
+    <section id="book" class="reveal">
+      <div class="book-panel">
+        <div class="book-grid">
+          <div>
+            <div class="sec-kicker">// Start a Conversation</div>
+            <h2 class="sec-title" style="margin-bottom:10px;">Book a Free 15-Min Project Call</h2>
+            <p style="color:var(--muted);font-size:14.5px;margin-bottom:18px;">
+              Tell me what you're building or fixing. Pick your project type on the right and send an instant WhatsApp or Email booking request—I usually reply within <strong>1 hour</strong>.
+            </p>
+            <div style="font-size:13px;color:var(--dim);">
+              Direct Email: <a href="mailto:mdtahidurrahman20@gmail.com" style="color:var(--teal);text-decoration:none;">mdtahidurrahman20@gmail.com</a><br/>
+              WhatsApp: <a href="https://wa.me/8801869665824" style="color:var(--teal);text-decoration:none;">+880 1869-665824</a> · Chattogram (UTC+6, Remote Worldwide)
+            </div>
+          </div>
+
+          <div class="quote-form">
+            <select id="q-type">
+              <option value="Mobile / Web App MVP">Project: Mobile / Web App MVP</option>
+              <option value="Fast Bug Fix / App Store Rescue">Project: Fast Bug Fix / App Store Rescue</option>
+              <option value="AI Agent / Chrome Extension / Automation">Project: AI Agent / Chrome Extension / Automation</option>
+              <option value="Programmatic AI Video / Shorts Pipeline">Project: Programmatic AI Video / Shorts Pipeline</option>
+              <option value="Technical Support / QA Retainer">Project: Technical Support / QA Retainer</option>
+            </select>
+            <input id="q-time" type="text" placeholder="Preferred day/time &amp; timezone (e.g., Tue 10am EST)" />
+            <textarea id="q-note" rows="2" placeholder="1-sentence summary of what you need..."></textarea>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button class="btn primary" style="flex:1;justify-content:center;" onclick="bookViaWhatsApp()">Book via WhatsApp →</button>
+              <button class="btn" style="flex:1;justify-content:center;" onclick="bookViaEmail()">Book via Email</button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
     <footer>
-      <div><strong>Tahidur Rahman</strong> · Chattogram, Bangladesh (Remote Worldwide) · M.Sc. in Physics</div>
+      <div><strong>Tahidur Rahman</strong> · Mobile, Web, AI &amp; Video Developer · M.Sc. in Physics</div>
       <div>
-        <a href="mailto:mdtahidurrahman20@gmail.com">mdtahidurrahman20@gmail.com</a> ·
-        <a href="https://wa.me/8801869665824" target="_blank" rel="noopener">+880 1869-665824</a>
+        <a href="https://github.com/Tahidur-Rahman" target="_blank">GitHub</a> ·
+        <a href="https://www.linkedin.com/in/tahidur-rahman/" target="_blank">LinkedIn</a> ·
+        <a href="https://www.youtube.com/@maptalestv" target="_blank">@maptalestv</a>
       </div>
     </footer>
-  </div>
+  </main>
+
+  <!-- Interactive Three.js 3D Scene (Scroll + Mouse Parallax) -->
+  <script type="module">
+    import * as THREE from 'https://unpkg.com/three@0.169.0/build/three.module.js';
+
+    const canvas = document.getElementById('bg-canvas');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.set(0, 0, 7.5);
+
+    // Sculpted 3D Hero Group (offset right on desktop for editorial balance)
+    const heroGroup = new THREE.Group();
+    const isMobile = window.innerWidth < 768;
+    heroGroup.position.set(isMobile ? 0 : 2.35, isMobile ? 0.9 : 0.15, 0);
+    scene.add(heroGroup);
+
+    // Metallic Glass Torus Knot Core
+    const knotGeo = new THREE.TorusKnotGeometry(1.18, 0.34, 180, 32);
+    const knotMat = new THREE.MeshPhysicalMaterial({
+      color: 0x0f172a,
+      emissive: 0x0d9488,
+      emissiveIntensity: 0.22,
+      metalness: 0.85,
+      roughness: 0.18,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.12,
+    });
+    const knot = new THREE.Mesh(knotGeo, knotMat);
+    heroGroup.add(knot);
+
+    // Orbiting Geodesic Wireframe Shell
+    const shellGeo = new THREE.IcosahedronGeometry(2.15, 1);
+    const shellMat = new THREE.MeshBasicMaterial({
+      color: 0x2dd4bf,
+      wireframe: true,
+      transparent: true,
+      opacity: 0.18,
+    });
+    const shell = new THREE.Mesh(shellGeo, shellMat);
+    heroGroup.add(shell);
+
+    // Subtle Ring Halo
+    const ringGeo = new THREE.TorusGeometry(2.55, 0.012, 12, 120);
+    const ringMat = new THREE.MeshBasicMaterial({ color: 0x818cf8, transparent: true, opacity: 0.35 });
+    const ring = new THREE.Mesh(ringGeo, ringMat);
+    ring.rotation.x = Math.PI / 2.4;
+    heroGroup.add(ring);
+
+    // 750 Floating Space Particles
+    const count = isMobile ? 350 : 750;
+    const positions = new Float32Array(count * 3);
+    for (let i = 0; i < count; i++) {
+      positions[i * 3] = (Math.random() - 0.5) * 24;
+      positions[i * 3 + 1] = (Math.random() - 0.5) * 20;
+      positions[i * 3 + 2] = (Math.random() - 0.5) * 16 - 2;
+    }
+    const pGeo = new THREE.BufferGeometry();
+    pGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    const pMat = new THREE.PointsMaterial({ color: 0x5eead4, size: 0.032, transparent: true, opacity: 0.55 });
+    const particles = new THREE.Points(pGeo, pMat);
+    scene.add(particles);
+
+    // Dynamic 3-Point Studio Lighting
+    scene.add(new THREE.AmbientLight(0xffffff, 0.5));
+    const lightTeal = new THREE.PointLight(0x2dd4bf, 18, 20);
+    lightTeal.position.set(4, 3, 5);
+    scene.add(lightTeal);
+
+    const lightIndigo = new THREE.PointLight(0x818cf8, 16, 20);
+    lightIndigo.position.set(-4, -2, 4);
+    scene.add(lightIndigo);
+
+    const lightRim = new THREE.DirectionalLight(0xf8fafc, 1.4);
+    lightRim.position.set(0, 5, 3);
+    scene.add(lightRim);
+
+    let mouseX = 0, mouseY = 0, targetX = 0, targetY = 0;
+    window.addEventListener('mousemove', (e) => {
+      mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+      mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+    });
+
+    const clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      const t = clock.getElapsedTime();
+      const scrollRatio = window.scrollY / Math.max(1, document.body.scrollHeight - window.innerHeight);
+
+      targetX += (mouseX - targetX) * 0.05;
+      targetY += (mouseY - targetY) * 0.05;
+
+      knot.rotation.x = t * 0.22 + targetY * 0.45 + scrollRatio * 2.2;
+      knot.rotation.y = t * 0.30 + targetX * 0.55 + scrollRatio * 3.0;
+      shell.rotation.x = -t * 0.11;
+      shell.rotation.y = -t * 0.15 + scrollRatio * 1.4;
+      ring.rotation.z = t * 0.18;
+
+      // Scroll-driven camera glide
+      camera.position.y = -scrollRatio * 2.4;
+      camera.position.z = 7.5 - scrollRatio * 1.4;
+      heroGroup.position.y = (isMobile ? 0.9 : 0.15) - scrollRatio * 1.8;
+
+      particles.rotation.y = t * 0.025 + targetX * 0.08;
+      particles.rotation.x = targetY * 0.05;
+
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+  </script>
+
+  <!-- 3D Tilt Cards, Category Filtering, Scroll Reveal & Booking Helpers -->
+  <script>
+    // 3D Tilt + Cursor Glare on Project Cards
+    document.querySelectorAll('.tilt').forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width;
+        const y = (e.clientY - r.top) / r.height;
+        const rx = (0.5 - y) * 10;
+        const ry = (x - 0.5) * 12;
+        card.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
+        card.style.setProperty('--mx', `${x * 100}%`);
+        card.style.setProperty('--my', `${y * 100}%`);
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'rotateX(0deg) rotateY(0deg) translateY(0)';
+      });
+    });
+
+    // Category Filter
+    document.querySelectorAll('.filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.filter;
+        document.querySelectorAll('#project-grid .card').forEach((c) => {
+          c.style.display = (f === 'all' || c.dataset.cat.includes(f)) ? 'flex' : 'none';
+        });
+      });
+    });
+
+    // Scroll Reveal
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((en) => { if (en.isIntersecting) en.target.classList.add('visible'); });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach((el) => obs.observe(el));
+
+    // 15-Min Call Booking Helpers (WhatsApp & Email)
+    function getBookingText() {
+      const type = document.getElementById('q-type').value;
+      const time = document.getElementById('q-time').value.trim() || 'flexible';
+      const note = document.getElementById('q-note').value.trim() || 'Would love to discuss a project.';
+      return `Hi Tahidur! I'd like to book a 15-min call.\n• ${type}\n• Preferred time: ${time}\n• Details: ${note}`;
+    }
+    window.bookViaWhatsApp = () => {
+      window.open(`https://wa.me/8801869665824?text=${encodeURIComponent(getBookingText())}`, '_blank');
+    };
+    window.bookViaEmail = () => {
+      const subj = `15-Min Project Call — ${document.getElementById('q-type').value}`;
+      window.location.href = `mailto:mdtahidurrahman20@gmail.com?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(getBookingText())}`;
+    };
+  </script>
 </body>
 </html>
