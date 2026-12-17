@@ -91,8 +91,8 @@
 </head>
 <body>
   <div class="demo-bar">
-    <div><strong>LIVE BOOKING DEMO</strong> — Built by <a href="https://tahidur-rahman.github.io" style="color:#fff;text-decoration:underline;">Tahidur Rahman</a> · For Clinics, Salons, Spas, Gyms &amp; Local Services</div>
-    <a class="cta" href="https://tahidur-rahman.github.io/#book">Want this for your business? Book 10-min call →</a>
+    <div id="demoBanner"><strong>LIVE BOOKING DEMO</strong> — Built by <a href="https://tahidur-rahman.github.io" style="color:#fff;text-decoration:underline;">Tahidur Rahman</a> · For Clinics, Salons, Spas, Gyms &amp; Local Services</div>
+    <a class="cta" href="https://tahidur-rahman.github.io/#book">Want this live on your site? Book 10-min call →</a>
   </div>
 
   <div id="toast" class="toast"></div>
@@ -101,7 +101,7 @@
     <div class="header">
       <div>
         <div class="pill">● 24/7 Instant Booking + Automated SMS Reminders</div>
-        <h1>Aura Studio &amp; Wellness</h1>
+        <h1 id="bizHeading">Aura Studio &amp; Wellness</h1>
         <p class="sub">Let clients pick a service, choose a time slot, and confirm in 15 seconds on mobile — zero phone tag, fewer no-shows.</p>
       </div>
       <a href="https://tahidur-rahman.github.io" style="color:var(--accent);font-weight:600;font-size:13.5px;text-decoration:none;">← Back to Tahidur's Portfolio</a>
@@ -156,6 +156,21 @@
     let selectedSlot = '9:30 AM';
 
     document.getElementById('bookDate').valueAsDate = new Date();
+
+    // Dynamic ?biz= personalization so every salon, gym, or clinic sees its own name live!
+    (function applyBizParam() {
+      const params = new URLSearchParams(window.location.search);
+      const rawBiz = (params.get('biz') || '').trim().slice(0, 64);
+      if (!rawBiz) return;
+      document.title = `${rawBiz} — Live Online Booking Preview | Built by Tahidur Rahman`;
+      document.getElementById('bizHeading').textContent = rawBiz;
+      const banner = document.getElementById('demoBanner');
+      banner.innerHTML = '';
+      const strong = document.createElement('strong');
+      strong.textContent = `CUSTOM PREVIEW FOR ${rawBiz.toUpperCase()}`;
+      banner.appendChild(strong);
+      banner.appendChild(document.createTextNode(' — Built by Tahidur Rahman · 24/7 Mobile Booking & SMS Reminders'));
+    })();
 
     function renderServices() {
       document.getElementById('serviceList').innerHTML = SERVICES.map(s => `

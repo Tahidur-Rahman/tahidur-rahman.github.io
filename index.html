@@ -87,11 +87,12 @@
     /* Bento Surface */
     .card {
       position: relative;
-      border-radius: 20px;
-      background: var(--surface);
-      border: 1px solid var(--border);
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(20, 23, 32, 0.92), rgba(13, 15, 22, 0.96));
+      border: 1px solid rgba(255, 255, 255, 0.095);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.055), 0 18px 44px rgba(0, 0, 0, 0.32);
       overflow: hidden;
-      transition: border-color 0.25s ease, transform 0.25s ease;
+      transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
     }
     .card::before {
       content: "";
@@ -100,10 +101,13 @@
       pointer-events: none;
       opacity: 0;
       transition: opacity 0.3s ease;
-      background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(229, 184, 105, 0.1), transparent 55%);
+      background: radial-gradient(460px circle at var(--mx, 50%) var(--my, 50%), rgba(229, 184, 105, 0.13), transparent 55%);
     }
     .card:hover::before { opacity: 1; }
-    .card:hover { border-color: rgba(229, 184, 105, 0.32); }
+    .card:hover {
+      border-color: rgba(229, 184, 105, 0.36);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 22px 54px rgba(0, 0, 0, 0.44);
+    }
 
     /* HERO BENTO */
     .hero-bento {
@@ -341,6 +345,34 @@
     }
     .form select:focus, .form input:focus, .form textarea:focus { border-color: var(--gold); }
 
+    /* LIVE INTERACTIVE BUSINESS DEMOS */
+    .demos-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+    .demo-card { padding: 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+    .demo-badge {
+      display: inline-flex; align-items: center; gap: 7px; width: fit-content;
+      padding: 4px 11px; border-radius: 999px; font-family: "JetBrains Mono", monospace; font-size: 10.5px;
+      background: rgba(229, 184, 105, 0.11); border: 1px solid rgba(229, 184, 105, 0.32); color: var(--gold);
+    }
+    .demo-card h3 { font-size: 20px; font-weight: 600; margin: 10px 0 6px; color: var(--ivory); }
+    .demo-card p { font-size: 13.5px; color: var(--muted); line-height: 1.6; }
+    .demo-features { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+    .demo-feat {
+      font-size: 11.5px; color: var(--ivory); background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border); padding: 4px 10px; border-radius: 8px;
+    }
+    .demo-launcher {
+      padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+    }
+    .demo-launcher-input {
+      display: flex; flex-wrap: wrap; gap: 10px; flex: 1; min-width: 260px; justify-content: flex-end;
+    }
+    .demo-launcher-input input {
+      flex: 1; min-width: 200px; max-width: 300px;
+      padding: 10px 14px; border-radius: 999px; border: 1px solid var(--border);
+      background: rgba(7, 8, 11, 0.8); color: var(--ivory); font-size: 13.5px; outline: none;
+    }
+    .demo-launcher-input input:focus { border-color: var(--gold); }
+
     footer {
       margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--border);
       display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
@@ -350,7 +382,7 @@
     footer a:hover { color: var(--gold); }
 
     @media (max-width: 960px) {
-      .hero-bento, .studio-stage, .ai-bento, .book-card { grid-template-columns: 1fr; }
+      .hero-bento, .studio-stage, .ai-bento, .book-card, .demos-wrap { grid-template-columns: 1fr; }
       .live-strip, .cv-row, .sys-grid { grid-template-columns: 1fr; }
       .mini-stats { grid-template-columns: repeat(2, 1fr); }
       .nav-links a:not(.nav-cta) { display: none; }
@@ -368,6 +400,7 @@
       </a>
       <div class="nav-links">
         <a href="#showcase">App Showcase</a>
+        <a href="#demos">Live Demos</a>
         <a href="#ai">AI &amp; Video</a>
         <a href="#cvs">1-Page CVs</a>
         <a href="#book" class="nav-cta">Book 15-Min Call</a>
@@ -384,17 +417,17 @@
             <div class="avail-badge"><span class="avail-dot"></span> Available for Remote Projects</div>
             <div class="live-clock" id="live-clock">Chattogram · UTC+6</div>
           </div>
-          <h1>Building <em>production</em> apps, AI agents &amp; video studios.</h1>
+          <h1>Building <em>production</em> apps, booking sites &amp; AI systems.</h1>
           <p class="lead">
             I'm <strong>Tahidur Rahman</strong> — Mobile &amp; Web Developer, AI Automation Specialist, and creator of MapTales TV.
-            Trusted across 10+ countries (including US sports &amp; Fortune 500 apps) to ship fast with AI-accelerated workflows.
+            I help founders and local businesses ship fast iOS/Android apps, modern booking/ordering websites, and 24/7 AI automations — trusted across 10+ countries.
           </p>
           <div class="btn-row">
             <a class="btn primary" href="#book">Book a 15-Min Call →</a>
-            <a class="btn" href="#showcase">View App Showcase</a>
-            <a class="btn" href="https://github.com/Tahidur-Rahman" target="_blank">GitHub (84)</a>
+            <a class="btn" href="#demos">Try Live Demos</a>
+            <a class="btn" href="#showcase">App Showcase</a>
+            <a class="btn" href="https://github.com/Tahidur-Rahman" target="_blank">GitHub (84+)</a>
             <a class="btn" href="https://www.fiverr.com/tahidur__rahman?public_mode=true" target="_blank">Fiverr 5.0/5</a>
-            <a class="btn" href="https://www.upwork.com/freelancers/~0172768fad6c6495e4" target="_blank">Upwork 100%</a>
           </div>
         </div>
         <div class="mini-stats">
@@ -536,10 +569,67 @@
       </div>
     </section>
 
+    <!-- INTERACTIVE LIVE BUSINESS DEMOS -->
+    <div id="demos" class="sec-head">
+      <div>
+        <div class="sec-k">02 / Interactive Live Demos</div>
+        <h2>Try My Work <em>Live</em></h2>
+      </div>
+      <p class="sec-sub">Click through working mobile-first templates built for restaurants, salons, gyms, and clinics — or preview with your own business name below.</p>
+    </div>
+
+    <section class="demos-wrap">
+      <div class="card demo-card">
+        <div>
+          <span class="demo-badge">● RESTAURANTS · CAFES · BAKERIES</span>
+          <h3>Direct Mobile Ordering &amp; Table Reservations</h3>
+          <p>0% commission direct pickup/delivery menu with live cart, category filters, and 2-tap table reservation — designed to convert hungry mobile visitors in seconds.</p>
+          <div class="demo-features">
+            <span class="demo-feat">Live Cart &amp; Checkout</span>
+            <span class="demo-feat">2-Tap Table Booking</span>
+            <span class="demo-feat">Mobile-First HTTPS</span>
+          </div>
+        </div>
+        <div class="btn-row" style="margin-top:0;">
+          <a class="btn primary" href="demo-restaurant/" target="_blank">Launch Restaurant Demo ↗</a>
+          <a class="btn" href="#book">Get This For Your Site</a>
+        </div>
+      </div>
+
+      <div class="card demo-card">
+        <div>
+          <span class="demo-badge">● SALONS · GYMS · CLINICS · SPAS</span>
+          <h3>24/7 Online Appointment &amp; Service Booking</h3>
+          <p>Let clients choose a service, pick a specialist and time slot, and confirm in 15 seconds on their phone with automated SMS/email reminders to reduce no-shows.</p>
+          <div class="demo-features">
+            <span class="demo-feat">Service &amp; Staff Picker</span>
+            <span class="demo-feat">Instant Slot Confirmation</span>
+            <span class="demo-feat">Zero Phone Tag</span>
+          </div>
+        </div>
+        <div class="btn-row" style="margin-top:0;">
+          <a class="btn primary" href="demo-booking/" target="_blank">Launch Booking Demo ↗</a>
+          <a class="btn" href="#book">Get This For Your Site</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="card demo-launcher" style="margin-bottom: 16px;">
+      <div>
+        <div class="sys-k" style="margin-bottom:2px;">INSTANT PERSONALIZED PREVIEW</div>
+        <div style="font-size:14.5px;font-weight:600;color:var(--ivory);">See your own business name inside a live demo in 1 click</div>
+      </div>
+      <div class="demo-launcher-input">
+        <input id="customBizInput" type="text" placeholder="Enter your business name (e.g. Glow Salon)" />
+        <button class="btn" type="button" onclick="openCustomDemo('demo-restaurant')">Restaurant Preview ↗</button>
+        <button class="btn primary" type="button" onclick="openCustomDemo('demo-booking')">Booking Preview ↗</button>
+      </div>
+    </section>
+
     <!-- AI VIDEO & AUTOMATION BENTO -->
     <div id="ai" class="sec-head">
       <div>
-        <div class="sec-k">02 / AI Automation &amp; Programmatic Video</div>
+        <div class="sec-k">03 / AI Automation &amp; Programmatic Video</div>
         <h2>Autonomous <em>Systems</em> &amp; Media</h2>
       </div>
       <p class="sec-sub">Play a live Short rendered by my Python 5-DOF satellite documentary engine alongside my AI agents &amp; tools.</p>
@@ -608,7 +698,7 @@
     <!-- 1-PAGE CVS -->
     <div id="cvs" class="sec-head">
       <div>
-        <div class="sec-k">03 / Specialized 1-Page Resumes</div>
+        <div class="sec-k">04 / Specialized 1-Page Resumes</div>
         <h2>Download a <em>Tailored</em> CV</h2>
       </div>
     </div>
@@ -617,7 +707,7 @@
         <div>
           <div class="sys-k">MOBILE &amp; WEB</div>
           <h3>Mobile &amp; Web Developer CV</h3>
-          <p>React Native, Flutter, Kotlin, SwiftUI, Next.js, Node.js &amp; 32 live clickable links.</p>
+          <p>React Native, Flutter, Kotlin, SwiftUI, Next.js, Node.js &amp; 33 live clickable links.</p>
         </div>
         <a class="btn" style="width:fit-content;" href="cv/Tahidur_Rahman_Mobile_Web_Developer_CV.pdf" target="_blank">Open 1-Page PDF ↗</a>
       </div>
@@ -919,6 +1009,11 @@
       const subj = `15-Min Project Call — ${document.getElementById('q-type').value}`;
       window.location.href = `mailto:mdtahidurrahman20@gmail.com?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(bookingMsg())}`;
     };
+    function openCustomDemo(path) {
+      const val = (document.getElementById('customBizInput').value || '').trim();
+      const url = val ? `${path}/?biz=${encodeURIComponent(val)}` : `${path}/`;
+      window.open(url, '_blank', 'noopener');
+    }
   </script>
 </body>
 </html>

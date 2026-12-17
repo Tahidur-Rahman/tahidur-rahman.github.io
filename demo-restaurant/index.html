@@ -129,8 +129,8 @@
 </head>
 <body>
   <div class="demo-bar">
-    <div><strong>LIVE INTERACTIVE DEMO</strong> — Built by <a href="https://tahidur-rahman.github.io" style="background:none;color:#fff;padding:0;text-decoration:underline;">Tahidur Rahman</a> · Mobile Ordering &amp; Table Booking Template (HTTPS + Mobile-First)</div>
-    <a href="https://tahidur-rahman.github.io/#book">Want this for your restaurant? Book 10-min call →</a>
+    <div id="demoBanner"><strong>LIVE INTERACTIVE DEMO</strong> — Built by <a href="https://tahidur-rahman.github.io" style="background:none;color:#fff;padding:0;text-decoration:underline;">Tahidur Rahman</a> · Mobile Ordering &amp; Table Booking Template (HTTPS + Mobile-First)</div>
+    <a href="https://tahidur-rahman.github.io/#book">Want this live on your site? Book 10-min call →</a>
   </div>
 
   <div id="toast" class="toast"></div>
@@ -138,8 +138,8 @@
   <div class="wrap">
     <section class="hero">
       <div>
-        <div class="badge">● Open Today · 11:00 AM – 10:30 PM · 0% Commission Direct Ordering</div>
-        <h1>Ember &amp; Olive Bistro</h1>
+        <div class="badge" id="bizBadge">● Open Today · 11:00 AM – 10:30 PM · 0% Commission Direct Ordering</div>
+        <h1 id="bizHeading">Ember &amp; Olive Bistro</h1>
         <p>Wood-fired seasonal plates, house-made pasta, and craft espresso. Order directly from your phone for 20-minute pickup or reserve a table in 2 taps.</p>
         <div class="hero-actions">
           <a href="#menu" class="btn btn-primary">Order Direct (Pickup / Delivery)</a>
@@ -211,6 +211,21 @@
     let selectedTime = '6:00 PM';
 
     document.getElementById('resDate').valueAsDate = new Date();
+
+    // Dynamic ?biz= personalization so every local restaurant sees its own name live!
+    (function applyBizParam() {
+      const params = new URLSearchParams(window.location.search);
+      const rawBiz = (params.get('biz') || '').trim().slice(0, 64);
+      if (!rawBiz) return;
+      document.title = `${rawBiz} — Live Mobile Ordering Preview | Built by Tahidur Rahman`;
+      document.getElementById('bizHeading').textContent = rawBiz;
+      const banner = document.getElementById('demoBanner');
+      banner.innerHTML = '';
+      const strong = document.createElement('strong');
+      strong.textContent = `CUSTOM PREVIEW FOR ${rawBiz.toUpperCase()}`;
+      banner.appendChild(strong);
+      banner.appendChild(document.createTextNode(' — Built by Tahidur Rahman · 0% Commission Ordering & Reservations'));
+    })();
 
     function showToast(msg) {
       const t = document.getElementById('toast');
