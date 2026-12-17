@@ -147,10 +147,10 @@
 
   <script>
     const SERVICES = [
-      { id: 1, name: 'Initial Consultation & Assessment', dur: '45 mins', price: 85, desc: 'Full 1-on-1 evaluation, custom care plan, and digital follow-up notes.' },
-      { id: 2, name: 'Signature Treatment / Session', dur: '60 mins', price: 140, desc: 'Our most popular full-length session with automatic calendar & SMS reminder.' },
-      { id: 3, name: 'Express Refresh / Follow-Up', dur: '30 mins', price: 65, desc: 'Quick maintenance visit designed for returning clients.' },
-      { id: 4, name: 'VIP Membership Package (4x)', dur: 'Monthly', price: 420, desc: 'Recurring Stripe subscription with priority booking slots.' }
+      { id: 1, name: 'Free Initial Consultation & Assessment', dur: '15–30 mins', price: 0, desc: '100% free 1-on-1 evaluation, custom plan, and quick recommendations.' },
+      { id: 2, name: 'Express Refresh / Quick Session', dur: '30 mins', price: 35, desc: 'Fast, affordable maintenance visit designed for returning clients.' },
+      { id: 3, name: 'Signature Session', dur: '60 mins', price: 65, desc: 'Full-length session with automatic calendar & SMS reminders.' },
+      { id: 4, name: 'Monthly Care Package (4x)', dur: 'Monthly', price: 149, desc: 'Best-value recurring plan with priority booking slots.' }
     ];
     let selectedSvc = SERVICES[0];
     let selectedSlot = '9:30 AM';
@@ -172,6 +172,8 @@
       banner.appendChild(document.createTextNode(' — Built by Tahidur Rahman · 24/7 Mobile Booking & SMS Reminders'));
     })();
 
+    function fmtPrice(p) { return p === 0 ? 'Free' : `$${p}`; }
+
     function renderServices() {
       document.getElementById('serviceList').innerHTML = SERVICES.map(s => `
         <div class="service ${s.id === selectedSvc.id ? 'active' : ''}" onclick="pickService(${s.id})">
@@ -179,7 +181,7 @@
             <h3>${s.name}</h3>
             <p>${s.dur} · ${s.desc}</p>
           </div>
-          <div class="svc-price">$${s.price}</div>
+          <div class="svc-price">${fmtPrice(s.price)}</div>
         </div>
       `).join('');
       updateSummary();
@@ -194,7 +196,7 @@
       const d = document.getElementById('bookDate').value || 'Selected Date';
       const st = document.getElementById('staff').value;
       document.getElementById('summaryBox').innerHTML =
-        `<strong>${selectedSvc.name}</strong> ($${selectedSvc.price})<br/>` +
+        `<strong>${selectedSvc.name}</strong> (${fmtPrice(selectedSvc.price)})<br/>` +
         `<span style="color:var(--muted);">${d} at ${selectedSlot} · ${st}</span>`;
     }
 
