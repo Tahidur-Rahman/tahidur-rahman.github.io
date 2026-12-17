@@ -3,23 +3,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tahidur Rahman — Mobile, Web, AI Automation &amp; Video Developer</title>
-  <meta name="description" content="Tahidur Rahman — Interactive 3D Global Portfolio. Mobile & Web Developer, AI Automation Specialist, and Programmatic AI Video Builder." />
+  <title>Tahidur Rahman — Mobile Apps, Modern Websites &amp; AI Automation</title>
+  <meta name="description" content="Independent Mobile & Web Developer, AI Automation Specialist, and Programmatic Video Builder. 5.0/5 across 70 Fiverr reviews, 100% Upwork JSS." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #07080B;
-      --surface: #0E1016;
-      --surface-hi: #141720;
-      --border: rgba(255, 255, 255, 0.085);
-      --border-gold: rgba(229, 184, 105, 0.45);
-      --ivory: #F5F4F0;
-      --muted: #9A9FA9;
-      --dim: #626775;
-      --gold: #E5B869;
-      --emerald: #34D399;
+      --bg: #F6F6F3;
+      --surface: #FFFFFF;
+      --surface-soft: #EFEFEB;
+      --dark: #0D0E11;
+      --dark-card: #16181E;
+      --ink: #111111;
+      --muted: #62646A;
+      --subtle: #8C8E96;
+      --border: #E6E6E2;
+      --border-dark: rgba(255, 255, 255, 0.1);
+      --accent: #2563EB;
+      --emerald: #10B981;
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --shadow-sm: 0 2px 10px rgba(17, 17, 17, 0.04);
+      --shadow-md: 0 12px 34px rgba(17, 17, 17, 0.07);
+      --shadow-lg: 0 22px 60px rgba(17, 17, 17, 0.11);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -27,992 +35,746 @@
     body {
       font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg);
-      color: var(--ivory);
+      color: var(--ink);
       line-height: 1.55;
-      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
-    .ambient {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      background:
-        radial-gradient(620px circle at 82% 16%, rgba(229, 184, 105, 0.08), transparent 60%),
-        radial-gradient(500px circle at 14% 70%, rgba(56, 189, 248, 0.05), transparent 60%);
+    h1, h2, h3, .display {
+      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+      letter-spacing: -0.03em;
     }
 
-    /* Sticky Clean Glass Nav */
-    .nav-wrap {
-      position: sticky;
-      top: 14px;
-      z-index: 60;
-      display: flex;
-      justify-content: center;
-      padding: 0 16px;
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+    /* FLOATING FRAMER-STYLE PILL NAV */
+    .nav-shell {
+      position: sticky; top: 16px; z-index: 80;
+      display: flex; justify-content: center; padding: 0 16px;
       pointer-events: none;
     }
-    nav.pill {
+    .nav {
       pointer-events: auto;
-      width: min(1160px, 100%);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 9px 14px 9px 16px;
+      width: min(1140px, 100%);
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(17, 17, 17, 0.08);
       border-radius: 999px;
-      background: rgba(11, 13, 19, 0.82);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+      padding: 8px 10px 8px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      box-shadow: 0 10px 30px rgba(17, 17, 17, 0.06);
     }
-    .brand {
-      display: flex; align-items: center; gap: 10px;
-      text-decoration: none; color: var(--ivory); font-weight: 600; font-size: 14px;
+    .nav-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 14.5px; }
+    .nav-brand img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border); }
+    .nav-links { display: flex; align-items: center; gap: 26px; }
+    .nav-links a { font-size: 13.5px; font-weight: 500; color: var(--muted); transition: color .18s; }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-btn {
+      background: var(--ink); color: #fff !important;
+      padding: 9px 18px; border-radius: 999px; font-size: 13px !important; font-weight: 600 !important;
+      transition: transform .18s, background .18s;
     }
-    .brand img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border-gold); }
-    .nav-links { display: flex; align-items: center; gap: 22px; }
-    .nav-links a { color: var(--muted); text-decoration: none; font-size: 13px; font-weight: 500; transition: color 0.2s; }
-    .nav-links a:hover { color: var(--ivory); }
-    .nav-cta {
-      padding: 7px 16px; border-radius: 999px;
-      background: var(--ivory); color: #07080B !important; font-weight: 600 !important;
-      transition: transform 0.2s, background 0.2s;
-    }
-    .nav-cta:hover { background: var(--gold); transform: translateY(-1px); }
+    .nav-btn:hover { background: var(--accent); transform: translateY(-1px); }
 
-    .wrap { position: relative; z-index: 2; max-width: 1180px; margin: 0 auto; padding: 24px 20px 64px; }
-
-    /* Bento Surface */
-    .card {
-      position: relative;
-      border-radius: 22px;
-      background: linear-gradient(180deg, rgba(20, 23, 32, 0.92), rgba(13, 15, 22, 0.96));
-      border: 1px solid rgba(255, 255, 255, 0.095);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.055), 0 18px 44px rgba(0, 0, 0, 0.32);
-      overflow: hidden;
-      transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    /* EDITORIAL HERO */
+    .hero {
+      padding: 78px 0 54px;
+      text-align: center;
     }
-    .card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.3s ease;
-      background: radial-gradient(460px circle at var(--mx, 50%) var(--my, 50%), rgba(229, 184, 105, 0.13), transparent 55%);
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: 9px;
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 6px 14px 6px 8px; border-radius: 999px;
+      font-size: 13px; font-weight: 500; color: var(--muted);
+      box-shadow: var(--shadow-sm); margin-bottom: 26px;
     }
-    .card:hover::before { opacity: 1; }
-    .card:hover {
-      border-color: rgba(229, 184, 105, 0.36);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 22px 54px rgba(0, 0, 0, 0.44);
+    .hero-pill img { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; }
+    .status-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--emerald);
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.18);
     }
-
-    /* HERO BENTO */
-    .hero-bento {
-      display: grid;
-      grid-template-columns: 1.05fr 1fr;
-      gap: 16px;
-      margin-bottom: 16px;
+    .hero h1 {
+      font-size: clamp(38px, 6vw, 72px);
+      font-weight: 800; line-height: 1.04; letter-spacing: -0.04em;
+      max-width: 920px; margin: 0 auto 22px; color: var(--ink);
     }
-    .hero-left {
-      padding: 34px 32px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 22px;
+    .hero h1 span { color: var(--muted); font-weight: 700; }
+    .hero-sub {
+      font-size: clamp(16px, 2vw, 19px); color: var(--muted);
+      max-width: 650px; margin: 0 auto 32px; line-height: 1.6;
     }
-    .top-meta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
-    .avail-badge {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 5px 12px; border-radius: 999px;
-      background: rgba(52, 211, 153, 0.09); border: 1px solid rgba(52, 211, 153, 0.28);
-      color: var(--emerald); font-family: "JetBrains Mono", monospace; font-size: 11px;
-    }
-    .avail-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 10px var(--emerald); }
-    .live-clock { font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--dim); }
-
-    h1 {
-      font-family: "Instrument Serif", Georgia, serif;
-      font-weight: 400;
-      font-size: clamp(42px, 5vw, 64px);
-      line-height: 1.03;
-      letter-spacing: -0.02em;
-      margin: 14px 0 16px;
-    }
-    h1 em { font-style: italic; color: var(--gold); }
-    .lead { font-size: 15px; color: var(--muted); max-width: 500px; font-weight: 300; }
-    .lead strong { color: var(--ivory); font-weight: 500; }
-
-    .btn-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 22px; }
+    .hero-sub strong { color: var(--ink); font-weight: 600; }
+    .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 48px; }
     .btn {
-      display: inline-flex; align-items: center; gap: 7px;
-      padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 500;
-      text-decoration: none; cursor: pointer;
-      border: 1px solid var(--border); background: rgba(255, 255, 255, 0.04); color: var(--ivory);
-      transition: all 0.2s;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 24px; border-radius: 999px; font-size: 14.5px; font-weight: 600;
+      cursor: pointer; border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+      transition: transform .18s, box-shadow .18s, background .18s, border-color .18s;
     }
-    .btn:hover { border-color: var(--border-gold); background: rgba(255, 255, 255, 0.08); transform: translateY(-1px); }
-    .btn.primary { background: var(--ivory); color: #07080B; border-color: var(--ivory); font-weight: 600; }
-    .btn.primary:hover { background: var(--gold); border-color: var(--gold); }
+    .btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: #CFCFC9; }
+    .btn-dark { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .btn-dark:hover { background: var(--accent); border-color: var(--accent); }
+    .btn-sm { padding: 9px 16px; font-size: 13px; }
 
-    .mini-stats {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
-      padding-top: 18px; border-top: 1px solid var(--border);
+    /* METRICS BAR */
+    .metrics-bar {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+      max-width: 960px; margin: 0 auto;
     }
-    .m-stat strong { display: block; font-size: 18px; font-weight: 600; }
-    .m-stat span { font-size: 11px; color: var(--dim); }
+    .metric-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
+      padding: 20px 18px; text-align: left; box-shadow: var(--shadow-sm);
+    }
+    .metric-val { font-family: "Plus Jakarta Sans", sans-serif; font-size: 28px; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); }
+    .metric-lbl { font-size: 12.5px; color: var(--muted); margin-top: 2px; font-weight: 500; }
 
-    /* NASA 2K 3D EARTH GLOBE CARD */
-    .globe-card {
-      position: relative;
-      min-height: 495px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 16px;
-      background: radial-gradient(circle at 50% 48%, rgba(20, 32, 58, 0.55), rgba(7, 8, 11, 0.96));
-    }
-    #globe-canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; }
-    #globe-canvas:active { cursor: grabbing; }
-    .globe-top {
-      position: relative; z-index: 4;
-      display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; pointer-events: none;
-    }
-    .globe-badge {
-      padding: 5px 11px; border-radius: 999px;
-      background: rgba(7, 8, 11, 0.78); border: 1px solid var(--border);
-      font-family: "JetBrains Mono", monospace; font-size: 10.5px; color: var(--muted);
-      backdrop-filter: blur(10px);
-    }
-    .globe-hud {
-      padding: 10px 14px; border-radius: 14px;
-      background: rgba(10, 12, 18, 0.86); border: 1px solid var(--border-gold);
-      backdrop-filter: blur(14px); max-width: 245px;
-    }
-    .globe-hud .hk { font-family: "JetBrains Mono", monospace; font-size: 10px; color: var(--gold); text-transform: uppercase; }
-    .globe-hud .hv { font-size: 13px; font-weight: 600; color: var(--ivory); margin-top: 2px; }
-    .globe-hud .hs { font-size: 11px; color: var(--muted); margin-top: 2px; }
-
-    .globe-bottom { position: relative; z-index: 4; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
-    .r-pill {
-      padding: 5px 10px; border-radius: 999px;
-      background: rgba(10, 12, 18, 0.82); border: 1px solid var(--border); color: var(--muted);
-      font-family: "JetBrains Mono", monospace; font-size: 10.5px; cursor: pointer;
-      backdrop-filter: blur(10px); transition: all 0.2s;
-    }
-    .r-pill:hover, .r-pill.active { border-color: var(--gold); color: var(--gold); background: rgba(229, 184, 105, 0.14); }
-
-    /* MARQUEE */
-    .marquee-card { grid-column: 1 / -1; padding: 13px 0; display: flex; align-items: center; overflow: hidden; }
-    .marquee-track { display: flex; gap: 12px; width: max-content; animation: marquee 34s linear infinite; }
-    .marquee-card:hover .marquee-track { animation-play-state: paused; }
-    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-    .tech-chip {
-      padding: 6px 14px; border-radius: 999px;
-      background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border);
-      font-family: "JetBrains Mono", monospace; font-size: 11.5px; color: var(--muted); white-space: nowrap;
-    }
-    .tech-chip b { color: var(--gold); font-weight: 500; }
-
-    /* SECTION HEADS */
+    /* SECTION HEADERS */
+    .sec { padding: 76px 0 0; }
     .sec-head {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
-      gap: 14px; margin: 64px 0 22px;
+      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px;
+      margin-bottom: 28px;
     }
-    .sec-k { font-family: "JetBrains Mono", monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold); margin-bottom: 6px; }
-    h2 { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: clamp(32px, 4vw, 48px); line-height: 1.05; }
-    h2 em { font-style: italic; color: var(--gold); }
-    .sec-sub { font-size: 13.8px; color: var(--muted); max-width: 410px; }
+    .eyebrow {
+      font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--accent); margin-bottom: 8px;
+    }
+    .sec-head h2 { font-size: clamp(28px, 4vw, 44px); font-weight: 800; line-height: 1.08; }
+    .sec-head p { font-size: 15px; color: var(--muted); max-width: 430px; }
 
-    /* INTERACTIVE 16:10 3D STUDIO APP STAGE (FULL UNCROPPED FLAGSHIP MOCKUPS) */
-    .studio-stage {
-      display: grid;
-      grid-template-columns: 360px 1fr;
-      gap: 20px;
-      padding: 22px;
-      align-items: center;
+    /* DRIBBBLE-GRADE 2-COLUMN CASE STUDY GRID */
+    .work-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    .project-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-xl);
+      overflow: hidden; box-shadow: var(--shadow-sm);
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+      display: flex; flex-direction: column;
     }
-    .app-selector { display: flex; flex-direction: column; gap: 8px; }
-    .app-btn {
-      text-align: left;
-      padding: 13px 16px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px solid var(--border);
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .app-btn:hover { border-color: rgba(255, 255, 255, 0.2); }
-    .app-btn.active { background: rgba(229, 184, 105, 0.09); border-color: var(--border-gold); }
-    .app-btn-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 2px; }
-    .app-btn h3 { font-size: 14.5px; font-weight: 600; color: var(--ivory); }
-    .app-btn span { font-family: "JetBrains Mono", monospace; font-size: 10px; color: var(--gold); }
-    .app-btn p { font-size: 12.2px; color: var(--muted); }
-
-    .stage-viewport {
-      perspective: 1400px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .stage-frame {
-      border-radius: 16px;
-      overflow: hidden;
-      background: #0B0D12;
-      border: 1px solid var(--border);
+    .project-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: #D4D4CE; }
+    .project-media {
+      background: #12141A;
       aspect-ratio: 16 / 10;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
-      transform-style: preserve-3d;
-      transition: transform 0.2s ease-out;
+      overflow: hidden;
+      position: relative;
+      display: flex; align-items: center; justify-content: center;
     }
-    .stage-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      background: #0B0D12;
-      display: block;
-      transition: opacity 0.22s ease;
+    .project-media img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform .45s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .stage-footer {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 0 4px;
+    .project-card:hover .project-media img { transform: scale(1.035); }
+    .project-badge {
+      position: absolute; top: 14px; left: 14px;
+      background: rgba(17, 17, 17, 0.78); backdrop-filter: blur(10px);
+      color: #fff; font-size: 11.5px; font-weight: 600;
+      padding: 5px 11px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.14);
     }
-    .stage-meta { font-size: 13px; color: var(--muted); }
-    .stage-meta strong { color: var(--ivory); font-weight: 600; }
-    .stage-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .project-body { padding: 22px 24px 24px; display: flex; flex-direction: column; flex: 1; justify-content: space-between; gap: 14px; }
+    .project-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .project-body h3 { font-size: 20px; font-weight: 700; color: var(--ink); }
+    .project-body p { font-size: 14px; color: var(--muted); margin-top: 6px; line-height: 1.55; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .tag {
+      font-size: 11.5px; font-weight: 600; color: var(--muted);
+      background: var(--bg); border: 1px solid var(--border);
+      padding: 4px 10px; border-radius: 999px;
+    }
+    .project-links { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 12px; border-top: 1px solid var(--bg); }
+    .link-pill {
+      font-size: 12.5px; font-weight: 600; color: var(--ink);
+      background: var(--bg); padding: 7px 13px; border-radius: 999px;
+      border: 1px solid var(--border); transition: all .18s;
+    }
+    .link-pill:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
 
-    /* ADDITIONAL LIVE STORE APPS DIRECTORY (CLEAN, ZERO MISMATCHED POSTERS) */
-    .live-strip {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      margin-top: 16px;
+    /* COMPACT MORE APPS STRIP */
+    .more-apps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 20px; }
+    .mini-app {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
+      padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+      box-shadow: var(--shadow-sm);
     }
-    .live-tile {
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .live-tile h3 { font-size: 15.5px; font-weight: 600; margin-bottom: 4px; }
-    .live-tile p { font-size: 13px; color: var(--muted); }
-    .sys-k { font-family: "JetBrains Mono", monospace; font-size: 10.5px; color: var(--gold); margin-bottom: 6px; }
-    .inline-links { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12.5px; }
-    .inline-links a { color: var(--ivory); text-decoration: underline; text-underline-offset: 3px; }
-    .inline-links a:hover { color: var(--gold); }
+    .mini-app .k { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); margin-bottom: 6px; }
+    .mini-app h3 { font-size: 17px; font-weight: 700; margin-bottom: 5px; }
+    .mini-app p { font-size: 13.5px; color: var(--muted); }
 
-    /* AI VIDEO & AUTOMATION BENTO */
-    .ai-bento { display: grid; grid-template-columns: 300px 1fr; gap: 16px; }
-    .yt-card { display: flex; flex-direction: column; }
-    .yt-card iframe { width: 100%; height: 430px; border: 0; background: #000; }
-    .yt-meta { padding: 14px 16px; font-size: 12.5px; color: var(--muted); }
-    .yt-meta strong { display: block; color: var(--ivory); font-size: 14px; }
-    .sys-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .sys-item { padding: 22px; display: flex; flex-direction: column; justify-content: space-between; }
-    .sys-item h3 { font-size: 16.5px; margin-bottom: 6px; }
-    .sys-item p { font-size: 13.2px; color: var(--muted); margin-bottom: 14px; }
+    /* INTERACTIVE LIVE DEMOS */
+    .demos-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-bottom: 16px; }
+    .demo-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-xl);
+      padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
+      box-shadow: var(--shadow-sm); transition: transform .2s, box-shadow .2s;
+    }
+    .demo-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .demo-chip {
+      display: inline-flex; align-items: center; gap: 6px; width: fit-content;
+      background: #EFF6FF; color: var(--accent); border: 1px solid #DBEAFE;
+      font-size: 11.5px; font-weight: 700; padding: 5px 11px; border-radius: 999px; margin-bottom: 12px;
+    }
+    .demo-chip.green { background: #ECFDF5; color: #059669; border-color: #D1FAE5; }
+    .demo-card h3 { font-size: 22px; font-weight: 700; margin-bottom: 8px; }
+    .demo-card p { font-size: 14.5px; color: var(--muted); }
+    .launcher {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
+      padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .launcher-form { display: flex; flex-wrap: wrap; gap: 10px; flex: 1; justify-content: flex-end; min-width: 260px; }
+    .launcher-form input {
+      flex: 1; min-width: 210px; max-width: 310px;
+      padding: 11px 16px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--bg); font-size: 14px; font-family: inherit; outline: none;
+    }
+    .launcher-form input:focus { border-color: var(--ink); background: #fff; }
 
-    /* CVS + BOOKING */
-    .cv-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .cv-item { padding: 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
-    .cv-item h3 { font-size: 16px; margin-bottom: 4px; }
-    .cv-item p { font-size: 13px; color: var(--muted); }
+    /* DARK CONTRAST FEATURE BAND: AI AUTOMATION & VIDEO */
+    .dark-band {
+      margin-top: 84px;
+      background: var(--dark);
+      color: #F5F5F7;
+      border-radius: 36px;
+      padding: 58px 44px;
+    }
+    .dark-band .eyebrow { color: #60A5FA; }
+    .dark-band h2 { color: #fff; }
+    .dark-band .sec-head p { color: #9CA3AF; }
+    .ai-layout { display: grid; grid-template-columns: 310px 1fr; gap: 22px; align-items: stretch; }
+    .yt-shell {
+      background: var(--dark-card); border: 1px solid var(--border-dark); border-radius: 24px;
+      overflow: hidden; display: flex; flex-direction: column;
+    }
+    .yt-shell iframe { width: 100%; aspect-ratio: 9 / 15; border: none; background: #000; }
+    .yt-cap { padding: 14px 16px; font-size: 12.5px; color: #9CA3AF; }
+    .yt-cap strong { color: #fff; display: block; font-size: 13.5px; margin-bottom: 2px; }
+    .ai-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .ai-card {
+      background: var(--dark-card); border: 1px solid var(--border-dark); border-radius: 22px;
+      padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+      transition: border-color .2s;
+    }
+    .ai-card:hover { border-color: rgba(96, 165, 250, 0.45); }
+    .ai-card .k { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; color: #60A5FA; text-transform: uppercase; margin-bottom: 8px; }
+    .ai-card h3 { font-size: 18px; color: #fff; margin-bottom: 6px; }
+    .ai-card p { font-size: 13.5px; color: #9CA3AF; line-height: 1.55; }
+    .dark-link {
+      font-size: 12.5px; font-weight: 600; color: #fff;
+      background: rgba(255,255,255,0.07); padding: 7px 13px; border-radius: 999px;
+      border: 1px solid var(--border-dark); display: inline-block; margin-right: 6px;
+    }
+    .dark-link:hover { background: #fff; color: #0D0E11; }
 
-    .book-card {
-      margin-top: 24px;
-      padding: 36px;
-      display: grid;
-      grid-template-columns: 1.1fr 1fr;
-      gap: 30px;
-      align-items: center;
-      border-color: var(--border-gold);
+    /* SERVICES & 1-PAGE CVS */
+    .three-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .info-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
+      padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+      box-shadow: var(--shadow-sm);
     }
-    .form { display: flex; flex-direction: column; gap: 10px; }
-    .form select, .form input, .form textarea {
-      width: 100%; padding: 11px 14px; border-radius: 10px;
-      border: 1px solid var(--border); background: #07080B;
-      color: var(--ivory); font-family: inherit; font-size: 13.5px; outline: none;
-    }
-    .form select:focus, .form input:focus, .form textarea:focus { border-color: var(--gold); }
+    .info-card .k { font-size: 11px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
+    .info-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+    .info-card p { font-size: 13.8px; color: var(--muted); }
 
-    /* LIVE INTERACTIVE BUSINESS DEMOS */
-    .demos-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
-    .demo-card { padding: 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
-    .demo-badge {
-      display: inline-flex; align-items: center; gap: 7px; width: fit-content;
-      padding: 4px 11px; border-radius: 999px; font-family: "JetBrains Mono", monospace; font-size: 10.5px;
-      background: rgba(229, 184, 105, 0.11); border: 1px solid rgba(229, 184, 105, 0.32); color: var(--gold);
+    /* CONTACT / BOOKING CTA CARD */
+    .book-box {
+      margin-top: 76px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 32px;
+      padding: 44px; display: grid; grid-template-columns: 1fr 1.05fr; gap: 36px; align-items: center;
+      box-shadow: var(--shadow-md);
     }
-    .demo-card h3 { font-size: 20px; font-weight: 600; margin: 10px 0 6px; color: var(--ivory); }
-    .demo-card p { font-size: 13.5px; color: var(--muted); line-height: 1.6; }
-    .demo-features { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
-    .demo-feat {
-      font-size: 11.5px; color: var(--ivory); background: rgba(255,255,255,0.04);
-      border: 1px solid var(--border); padding: 4px 10px; border-radius: 8px;
+    .book-box h2 { font-size: clamp(28px, 3.6vw, 40px); margin-bottom: 12px; }
+    .book-box p { font-size: 15px; color: var(--muted); margin-bottom: 22px; }
+    .contact-pills { display: flex; flex-wrap: wrap; gap: 10px; }
+    .form-grid { display: grid; gap: 12px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .form-grid input, .form-grid select, .form-grid textarea {
+      width: 100%; padding: 12px 15px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--bg);
+      font-family: inherit; font-size: 14px; color: var(--ink); outline: none;
     }
-    .demo-launcher {
-      padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+    .form-grid input:focus, .form-grid select:focus, .form-grid textarea:focus {
+      border-color: var(--ink); background: #fff;
     }
-    .demo-launcher-input {
-      display: flex; flex-wrap: wrap; gap: 10px; flex: 1; min-width: 260px; justify-content: flex-end;
-    }
-    .demo-launcher-input input {
-      flex: 1; min-width: 200px; max-width: 300px;
-      padding: 10px 14px; border-radius: 999px; border: 1px solid var(--border);
-      background: rgba(7, 8, 11, 0.8); color: var(--ivory); font-size: 13.5px; outline: none;
-    }
-    .demo-launcher-input input:focus { border-color: var(--gold); }
 
     footer {
-      margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--border);
-      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
-      font-size: 12.5px; color: var(--dim);
+      padding: 40px 0 54px; margin-top: 44px;
+      border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+      font-size: 13px; color: var(--muted);
     }
-    footer a { color: var(--muted); text-decoration: none; }
-    footer a:hover { color: var(--gold); }
+    footer a:hover { color: var(--ink); }
 
     @media (max-width: 960px) {
-      .hero-bento, .studio-stage, .ai-bento, .book-card, .demos-wrap { grid-template-columns: 1fr; }
-      .live-strip, .cv-row, .sys-grid { grid-template-columns: 1fr; }
-      .mini-stats { grid-template-columns: repeat(2, 1fr); }
-      .nav-links a:not(.nav-cta) { display: none; }
+      .work-grid, .demos-grid, .ai-layout, .ai-cards, .book-box { grid-template-columns: 1fr; }
+      .more-apps, .three-grid { grid-template-columns: 1fr; }
+      .metrics-bar { grid-template-columns: repeat(2, 1fr); }
+      .dark-band { padding: 36px 22px; border-radius: 26px; }
+      .book-box { padding: 28px 22px; }
+      .nav-links a:not(.nav-btn) { display: none; }
+    }
+    @media (max-width: 560px) {
+      .form-row { grid-template-columns: 1fr; }
+      .hero { padding: 48px 0 36px; }
     }
   </style>
 </head>
 <body>
-  <div class="ambient"></div>
 
-  <div class="nav-wrap">
-    <nav class="pill">
-      <a class="brand" href="#">
+  <!-- FLOATING PILL NAVIGATION -->
+  <div class="nav-shell">
+    <nav class="nav">
+      <a class="nav-brand" href="#">
         <img src="img/tahidur-profile-photo.png" alt="Tahidur Rahman" />
         <span>Tahidur Rahman</span>
       </a>
       <div class="nav-links">
-        <a href="#showcase">App Showcase</a>
+        <a href="#work">Selected Work</a>
         <a href="#demos">Live Demos</a>
         <a href="#ai">AI &amp; Video</a>
         <a href="#cvs">1-Page CVs</a>
-        <a href="#book" class="nav-cta">Book 15-Min Call</a>
+        <a href="#book" class="nav-btn">Book 15-Min Call</a>
       </div>
     </nav>
   </div>
 
-  <main class="wrap">
-    <!-- HERO BENTO -->
-    <section class="hero-bento">
-      <div class="card hero-left">
-        <div>
-          <div class="top-meta">
-            <div class="avail-badge"><span class="avail-dot"></span> Available for Remote Projects</div>
-            <div class="live-clock" id="live-clock">Chattogram · UTC+6</div>
-          </div>
-          <h1>Building <em>production</em> apps, booking sites &amp; AI systems.</h1>
-          <p class="lead">
-            I'm <strong>Tahidur Rahman</strong> — Mobile &amp; Web Developer, AI Automation Specialist, and creator of MapTales TV.
-            I help founders and local businesses ship fast iOS/Android apps, modern booking/ordering websites, and 24/7 AI automations — trusted across 10+ countries.
-          </p>
-          <div class="btn-row">
-            <a class="btn primary" href="#book">Book a 15-Min Call →</a>
-            <a class="btn" href="#demos">Try Live Demos</a>
-            <a class="btn" href="#showcase">App Showcase</a>
-            <a class="btn" href="https://github.com/Tahidur-Rahman" target="_blank">GitHub (84+)</a>
-            <a class="btn" href="https://www.fiverr.com/tahidur__rahman?public_mode=true" target="_blank">Fiverr 5.0/5</a>
-          </div>
-        </div>
-        <div class="mini-stats">
-          <div class="m-stat"><strong>4+ Yrs</strong><span>Production Dev</span></div>
-          <div class="m-stat"><strong>5.0 / 5</strong><span>70 Fiverr Reviews</span></div>
-          <div class="m-stat"><strong>~40%</strong><span>Faster CMS Deploys</span></div>
-          <div class="m-stat"><strong>54+</strong><span>Live AI Shorts</span></div>
-        </div>
+  <main class="container">
+    <!-- EDITORIAL HERO -->
+    <section class="hero">
+      <div class="hero-pill">
+        <img src="img/tahidur-profile-photo.png" alt="Tahidur Rahman" />
+        <span class="status-dot"></span>
+        <span>Available for new projects · Remote Worldwide</span>
+      </div>
+      <h1>
+        I build mobile apps, modern websites <span>&amp; AI automations that ship fast.</span>
+      </h1>
+      <p class="hero-sub">
+        Hi, I'm <strong>Tahidur Rahman</strong> — independent React Native, Flutter, and Full-Stack Web Developer.
+        I help startups and local businesses launch polished iOS/Android apps, online booking sites, and 24/7 AI workflows without agency bloat.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-dark" href="#book">Book a 15-Min Call →</a>
+        <a class="btn" href="#demos">Try Live Demos</a>
+        <a class="btn" href="#work">See Shipped Apps</a>
       </div>
 
-      <!-- NASA 2K 3D EARTH-AT-NIGHT GLOBE -->
-      <div class="card globe-card">
-        <canvas id="globe-canvas"></canvas>
-        <div class="globe-top">
-          <div class="globe-badge">↻ Drag 3D Earth · Click Hubs</div>
-          <div class="globe-hud">
-            <div class="hk" id="hud-region">Detroit &amp; Indianapolis, USA</div>
-            <div class="hv" id="hud-proj">Indianapolis Motor Speedway · Cardware</div>
-            <div class="hs" id="hud-stat">4.4/5 (1.3K+ App Store reviews) · CatalystXL</div>
-          </div>
+      <div class="metrics-bar">
+        <div class="metric-card">
+          <div class="metric-val">5.0 / 5</div>
+          <div class="metric-lbl">70 Verified Fiverr Reviews</div>
         </div>
-        <div class="globe-bottom">
-          <button class="r-pill active" data-idx="0">USA · CatalystXL</button>
-          <button class="r-pill" data-idx="1">Senegal · BAFA</button>
-          <button class="r-pill" data-idx="2">Singapore · Munched</button>
-          <button class="r-pill" data-idx="3">Germany · Helpkey</button>
-          <button class="r-pill" data-idx="4">Cayman · Karv</button>
-          <button class="r-pill" data-idx="5">UK · Wayder</button>
+        <div class="metric-card">
+          <div class="metric-val">100%</div>
+          <div class="metric-lbl">Upwork Job Success Score</div>
         </div>
-      </div>
-
-      <div class="card marquee-card">
-        <div class="marquee-track">
-          <span class="tech-chip"><b>Mobile:</b> React Native · Flutter · Kotlin · SwiftUI · Expo · Adalo</span>
-          <span class="tech-chip"><b>Web:</b> React 19 · Next.js · TanStack Start · TypeScript · Tailwind</span>
-          <span class="tech-chip"><b>Backend:</b> Node.js · Python · Laravel · Firebase · Supabase · PostgreSQL</span>
-          <span class="tech-chip"><b>AI &amp; Agents:</b> OpenAI · Gemini · Claude · Voice AI (Twilio/SIP) · Chrome MV3 · MCP</span>
-          <span class="tech-chip"><b>Video:</b> Remotion · FFmpeg · Whisper · Kokoro TTS · 5-DOF Satellite Shaders</span>
-          <span class="tech-chip"><b>Mobile:</b> React Native · Flutter · Kotlin · SwiftUI · Expo · Adalo</span>
-          <span class="tech-chip"><b>Web:</b> React 19 · Next.js · TanStack Start · TypeScript · Tailwind</span>
-          <span class="tech-chip"><b>Backend:</b> Node.js · Python · Laravel · Firebase · Supabase · PostgreSQL</span>
-          <span class="tech-chip"><b>AI &amp; Agents:</b> OpenAI · Gemini · Claude · Voice AI (Twilio/SIP) · Chrome MV3 · MCP</span>
-          <span class="tech-chip"><b>Video:</b> Remotion · FFmpeg · Whisper · Kokoro TTS · 5-DOF Satellite Shaders</span>
+        <div class="metric-card">
+          <div class="metric-val">40+</div>
+          <div class="metric-lbl">Production Apps &amp; Sites Shipped</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">54+</div>
+          <div class="metric-lbl">Live AI Shorts on @maptalestv</div>
         </div>
       </div>
     </section>
 
-    <!-- INTERACTIVE 3D STUDIO APP SHOWCASE (FULL UNCROPPED FLAGSHIP MOCKUPS) -->
-    <div id="showcase" class="sec-head">
-      <div>
-        <div class="sec-k">01 / Flagship Mobile Showcase</div>
-        <h2>Shipped <em>Production</em> Apps</h2>
-      </div>
-      <p class="sec-sub">Select any flagship app below to inspect its full studio mockup in 3D—zero cropped screens or placeholder posters.</p>
-    </div>
-
-    <section class="card studio-stage">
-      <div class="app-selector" id="app-selector">
-        <button class="app-btn active" data-key="ims">
-          <div class="app-btn-head"><h3>Indianapolis Motor Speedway</h3><span>4.4/5 · 1.3K+</span></div>
-          <p>Official US race-weekend app · Tickets, track maps &amp; ordering</p>
-        </button>
-        <button class="app-btn" data-key="dgp">
-          <div class="app-btn-head"><h3>Detroit Grand Prix</h3><span>iOS &amp; Android</span></div>
-          <p>Official downtown circuit guide, live schedules &amp; push alerts</p>
-        </button>
-        <button class="app-btn" data-key="cbiz">
-          <div class="app-btn-head"><h3>CBIZ Solutions</h3><span>Enterprise · USA</span></div>
-          <p>Corporate client &amp; executive information suite via CatalystXL</p>
-        </button>
-        <button class="app-btn" data-key="nbl">
-          <div class="app-btn-head"><h3>National Business League</h3><span>Networking · USA</span></div>
-          <p>Conference, member directory &amp; certification mobile platform</p>
-        </button>
-        <button class="app-btn" data-key="maha">
-          <div class="app-btn-head"><h3>MAHA AI — Ingredient Scanner</h3><span>AI · Vision</span></div>
-          <p>Camera nutrition label decoder with instant health scoring &amp; history</p>
-        </button>
-        <button class="app-btn" data-key="zeitlaufe">
-          <div class="app-btn-head"><h3>Zeitläufe GPS Audio Guide</h3><span>Germany · 5.0/5</span></div>
-          <p>Location-triggered historical audio walks (2x 5.0/5 Upwork)</p>
-        </button>
-      </div>
-
-      <div class="stage-viewport" id="stage-viewport">
-        <div class="stage-frame" id="stage-frame">
-          <img id="stage-img" src="img/indianapolis-motor-speedway.png" alt="Indianapolis Motor Speedway App Mockup" />
+    <!-- SELECTED WORK (BIG GALLERY CARDS) -->
+    <section id="work" class="sec">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Selected Work</div>
+          <h2>Shipped Production Apps</h2>
         </div>
-        <div class="stage-footer">
-          <div class="stage-meta" id="stage-meta">
-            <strong>Indianapolis Motor Speedway</strong> — React Native · CatalystXL (USA) · Digital ticketing, interactive maps &amp; notifications
+        <p>Real apps published on the App Store &amp; Google Play for US sports brands, enterprise teams, and fast-moving startups.</p>
+      </div>
+
+      <div class="work-grid">
+        <article class="project-card">
+          <div class="project-media">
+            <span class="project-badge">4.4 ★ · 1.3K+ App Store Reviews</span>
+            <img src="img/indianapolis-motor-speedway.png" alt="Indianapolis Motor Speedway App" loading="lazy" />
           </div>
-          <div class="stage-links" id="stage-links">
-            <a class="btn primary" href="https://apps.apple.com/us/app/indianapolis-motor-speedway/id646494809" target="_blank" rel="noopener">App Store ↗</a>
+          <div class="project-body">
+            <div>
+              <h3>Indianapolis Motor Speedway</h3>
+              <p>Official US race-weekend mobile experience built via CatalystXL — featuring digital tickets, interactive track maps, mobile ordering, and live race alerts.</p>
+              <div class="tags">
+                <span class="tag">React Native</span><span class="tag">Ticketing</span><span class="tag">Live Maps</span><span class="tag">USA</span>
+              </div>
+            </div>
+            <div class="project-links">
+              <a class="link-pill" href="https://apps.apple.com/us/app/indianapolis-motor-speedway/id646494809" target="_blank" rel="noopener">App Store ↗</a>
+              <a class="link-pill" href="https://catalystxl.com" target="_blank" rel="noopener">CatalystXL ↗</a>
+            </div>
           </div>
-        </div>
-      </div>
-    </section>
+        </article>
 
-    <!-- MORE LIVE STORE APPS (ACCURATE LINKS, ZERO WRONG POSTERS) -->
-    <section class="live-strip">
-      <div class="card live-tile">
-        <div>
-          <div class="sys-k">FLUTTER · 3-APP ECOSYSTEM · SENEGAL</div>
-          <h3>BAFA Commerce Suite &amp; Kër gi</h3>
-          <p>Interconnected Customer, Vendor &amp; Delivery Courier apps powering 30-min local delivery + Kër gi real-estate platform.</p>
-        </div>
-        <div class="inline-links">
-          <a href="https://www.bafa.sn/" target="_blank">BAFA Site ↗</a>
-          <a href="https://apps.apple.com/kz/app/bafa/id6762188171" target="_blank">BAFA iOS ↗</a>
-          <a href="https://apps.apple.com/kz/app/k%C3%ABr-gi/id6762211277" target="_blank">Kër gi iOS ↗</a>
-        </div>
-      </div>
-
-      <div class="card live-tile">
-        <div>
-          <div class="sys-k">REACT NATIVE · AI NUTRITION · SINGAPORE</div>
-          <h3>Munched — Better Bites</h3>
-          <p>AI nutrition &amp; barcode scanning mobile app delivering personalized food ratings, meal ideas, and habit tracking.</p>
-        </div>
-        <div class="inline-links">
-          <a href="https://munchedapp.com/" target="_blank">Website ↗</a>
-          <a href="https://apps.apple.com/sg/app/munched-better-bites/id6740371125" target="_blank">App Store ↗</a>
-          <a href="https://play.google.com/store/apps/details?id=com.munchedapp.munched" target="_blank">Google Play ↗</a>
-        </div>
-      </div>
-
-      <div class="card live-tile">
-        <div>
-          <div class="sys-k">OFFLINE-FIRST · FITNESS · ENTERPRISE CMS</div>
-          <h3>Cardware, Helpkey &amp; Karv Cayman</h3>
-          <p>AI multi-tenant CMS (~40% faster deploys), European offline emergency app, and Powah Ltd fitness subscription app.</p>
-        </div>
-        <div class="inline-links">
-          <a href="https://catalystxl.com" target="_blank">CatalystXL ↗</a>
-          <a href="https://apps.apple.com/kz/app/helpkey/id6753278721" target="_blank">Helpkey iOS ↗</a>
-          <a href="https://apps.apple.com/ca/app/karv-cayman/id6745929344" target="_blank">Karv Cayman ↗</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- INTERACTIVE LIVE BUSINESS DEMOS -->
-    <div id="demos" class="sec-head">
-      <div>
-        <div class="sec-k">02 / Interactive Live Demos</div>
-        <h2>Try My Work <em>Live</em></h2>
-      </div>
-      <p class="sec-sub">Click through working mobile-first templates built for restaurants, salons, gyms, and clinics — or preview with your own business name below.</p>
-    </div>
-
-    <section class="demos-wrap">
-      <div class="card demo-card">
-        <div>
-          <span class="demo-badge">● RESTAURANTS · CAFES · BAKERIES</span>
-          <h3>Direct Mobile Ordering &amp; Table Reservations</h3>
-          <p>0% commission direct pickup/delivery menu with live cart, category filters, and 2-tap table reservation — designed to convert hungry mobile visitors in seconds.</p>
-          <div class="demo-features">
-            <span class="demo-feat">Live Cart &amp; Checkout</span>
-            <span class="demo-feat">2-Tap Table Booking</span>
-            <span class="demo-feat">Mobile-First HTTPS</span>
+        <article class="project-card">
+          <div class="project-media">
+            <span class="project-badge">iOS &amp; Android · Official Event App</span>
+            <img src="img/detroit-grand-prix.png" alt="Detroit Grand Prix App" loading="lazy" />
           </div>
-        </div>
-        <div class="btn-row" style="margin-top:0;">
-          <a class="btn primary" href="demo-restaurant/" target="_blank">Launch Restaurant Demo ↗</a>
-          <a class="btn" href="#book">Get This For Your Site</a>
-        </div>
-      </div>
-
-      <div class="card demo-card">
-        <div>
-          <span class="demo-badge">● SALONS · GYMS · CLINICS · SPAS</span>
-          <h3>24/7 Online Appointment &amp; Service Booking</h3>
-          <p>Let clients choose a service, pick a specialist and time slot, and confirm in 15 seconds on their phone with automated SMS/email reminders to reduce no-shows.</p>
-          <div class="demo-features">
-            <span class="demo-feat">Service &amp; Staff Picker</span>
-            <span class="demo-feat">Instant Slot Confirmation</span>
-            <span class="demo-feat">Zero Phone Tag</span>
+          <div class="project-body">
+            <div>
+              <h3>Detroit Grand Prix</h3>
+              <p>Downtown street-circuit companion app with live event schedules, venue wayfinding, fan zones, and instant push notifications.</p>
+              <div class="tags">
+                <span class="tag">React Native</span><span class="tag">iOS &amp; Android</span><span class="tag">Push Alerts</span>
+              </div>
+            </div>
+            <div class="project-links">
+              <a class="link-pill" href="https://apps.apple.com/us/app/detroit-gp/id1669570708" target="_blank" rel="noopener">App Store ↗</a>
+              <a class="link-pill" href="https://play.google.com/store/apps/details?id=com.catalystxl.detroitgp&hl=en" target="_blank" rel="noopener">Google Play ↗</a>
+            </div>
           </div>
-        </div>
-        <div class="btn-row" style="margin-top:0;">
-          <a class="btn primary" href="demo-booking/" target="_blank">Launch Booking Demo ↗</a>
-          <a class="btn" href="#book">Get This For Your Site</a>
-        </div>
-      </div>
-    </section>
+        </article>
 
-    <section class="card demo-launcher" style="margin-bottom: 16px;">
-      <div>
-        <div class="sys-k" style="margin-bottom:2px;">INSTANT PERSONALIZED PREVIEW</div>
-        <div style="font-size:14.5px;font-weight:600;color:var(--ivory);">See your own business name inside a live demo in 1 click</div>
-      </div>
-      <div class="demo-launcher-input">
-        <input id="customBizInput" type="text" placeholder="Enter your business name (e.g. Glow Salon)" />
-        <button class="btn" type="button" onclick="openCustomDemo('demo-restaurant')">Restaurant Preview ↗</button>
-        <button class="btn primary" type="button" onclick="openCustomDemo('demo-booking')">Booking Preview ↗</button>
-      </div>
-    </section>
+        <article class="project-card">
+          <div class="project-media">
+            <span class="project-badge">AI Vision · Health Scoring</span>
+            <img src="img/munched-ingredient-ai.png" alt="MAHA AI Ingredient Scanner" loading="lazy" />
+          </div>
+          <div class="project-body">
+            <div>
+              <h3>MAHA AI — Ingredient Scanner</h3>
+              <p>AI-powered camera food-label decoder that flags additives, computes instant health scores, and tracks clean-eating habits on mobile.</p>
+              <div class="tags">
+                <span class="tag">React Native</span><span class="tag">AI Vision</span><span class="tag">Barcode Scanner</span>
+              </div>
+            </div>
+            <div class="project-links">
+              <a class="link-pill" href="https://munchedapp.com/" target="_blank" rel="noopener">Munched Site ↗</a>
+              <a class="link-pill" href="https://apps.apple.com/sg/app/munched-better-bites/id6740371125" target="_blank" rel="noopener">App Store ↗</a>
+            </div>
+          </div>
+        </article>
 
-    <!-- AI VIDEO & AUTOMATION BENTO -->
-    <div id="ai" class="sec-head">
-      <div>
-        <div class="sec-k">03 / AI Automation &amp; Programmatic Video</div>
-        <h2>Autonomous <em>Systems</em> &amp; Media</h2>
-      </div>
-      <p class="sec-sub">Play a live Short rendered by my Python 5-DOF satellite documentary engine alongside my AI agents &amp; tools.</p>
-    </div>
+        <article class="project-card">
+          <div class="project-media">
+            <span class="project-badge">Enterprise · Fortune 500</span>
+            <img src="img/cbiz-solutions.png" alt="CBIZ Solutions Enterprise App" loading="lazy" />
+          </div>
+          <div class="project-body">
+            <div>
+              <h3>CBIZ Solutions &amp; Cardware CMS</h3>
+              <p>Enterprise mobile suite and multi-tenant AI CMS unifying Drive, Dropbox, Teams, and Slack — cutting client update-deployment time by ~40%.</p>
+              <div class="tags">
+                <span class="tag">React Native</span><span class="tag">Multi-Tenant AI</span><span class="tag">Enterprise</span>
+              </div>
+            </div>
+            <div class="project-links">
+              <a class="link-pill" href="https://catalystxl.com" target="_blank" rel="noopener">CatalystXL ↗</a>
+              <a class="link-pill" href="#book">Ask About Architecture →</a>
+            </div>
+          </div>
+        </article>
 
-    <section class="ai-bento">
-      <div class="card yt-card">
-        <iframe
-          src="https://www.youtube.com/embed/UiXC7SSgI2U"
-          title="MapTales TV — Snake Island Brazil"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowfullscreen
-          loading="lazy"
-        ></iframe>
-        <div class="yt-meta">
-          <strong>@maptalestv (54+ Live Shorts)</strong>
-          Code-rendered via Python, FFmpeg, 5-DOF satellite shaders, Kokoro TTS &amp; Whisper sync.
-        </div>
+        <article class="project-card">
+          <div class="project-media">
+            <span class="project-badge">5.0 ★ Upwork · Germany</span>
+            <img src="img/zeitlaufe-audio-guide.png" alt="Zeitläufe GPS Audio Guide" loading="lazy" />
+          </div>
+          <div class="project-body">
+            <div>
+              <h3>Zeitläufe — GPS Audio Guide</h3>
+              <p>Location-triggered historical audio walking tours across Germany with offline audio playback and interactive trail maps (two 5.0/5 Upwork milestones).</p>
+              <div class="tags">
+                <span class="tag">Mobile GPS</span><span class="tag">Offline Audio</span><span class="tag">Maps</span>
+              </div>
+            </div>
+            <div class="project-links">
+              <a class="link-pill" href="https://apkpure.com/zeitlaufe/com.zeitlaufe.app" target="_blank" rel="noopener">View App ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-media">
+            <span class="project-badge">USA · Member Platform</span>
+            <img src="img/national-business-league.png" alt="National Business League App" loading="lazy" />
+          </div>
+          <div class="project-body">
+            <div>
+              <h3>National Business League</h3>
+              <p>Conference, member directory, and business certification mobile platform connecting thousands of founders and business leaders nationwide.</p>
+              <div class="tags">
+                <span class="tag">React Native</span><span class="tag">Directory</span><span class="tag">Events</span>
+              </div>
+            </div>
+            <div class="project-links">
+              <a class="link-pill" href="https://catalystxl.com" target="_blank" rel="noopener">CatalystXL ↗</a>
+            </div>
+          </div>
+        </article>
       </div>
 
-      <div class="sys-grid">
-        <div class="card sys-item">
+      <!-- MORE LIVE STORE APPS -->
+      <div class="more-apps">
+        <div class="mini-app">
           <div>
-            <div class="sys-k">PYTHON · PYINSTALLER · MULTI-AGENT</div>
-            <h3>Orchestrator Desktop Supervisor</h3>
-            <p>Standalone macOS multi-agent supervisor controlling Claude Code, Antigravity, Trae &amp; browser workers with ≥ 9/10 QA gates.</p>
+            <div class="k">Flutter · 3-App Suite · Senegal</div>
+            <h3>BAFA Delivery &amp; Kër gi</h3>
+            <p>Customer, Vendor &amp; Courier delivery apps with live GPS tracking + Kër gi real-estate marketplace.</p>
           </div>
-          <div class="inline-links"><a href="https://github.com/Tahidur-Rahman" target="_blank">GitHub Profile ↗</a></div>
-        </div>
-
-        <div class="card sys-item">
-          <div>
-            <div class="sys-k">GEMINI · TWILIO · SIP · DOCKER</div>
-            <h3>Kotha AI — Voice AI Receptionist</h3>
-            <p>Live-deployable AI phone receptionist answering customer calls in Bengali, booking appointments, and logging to a dashboard.</p>
-          </div>
-          <div class="inline-links"><a href="#book">Request Voice AI Demo →</a></div>
-        </div>
-
-        <div class="card sys-item">
-          <div>
-            <div class="sys-k">REMOTION · CHROME MV3 · 9+ CHANNELS</div>
-            <h3>PromptMotion &amp; Auto-Publishers</h3>
-            <p>Prompt-driven video studio + Chrome Manifest V3 extensions (FB Lead Radar, LinkedIn Client Helper, Meta Reels auto-filler).</p>
-          </div>
-          <div class="inline-links">
-            <a href="https://www.youtube.com/@maptalestv" target="_blank">@maptalestv ↗</a>
-            <a href="https://www.facebook.com/VastCount/" target="_blank">VastCount ↗</a>
+          <div class="project-links" style="border:none;padding:0;">
+            <a class="link-pill" href="https://www.bafa.sn/" target="_blank">BAFA ↗</a>
+            <a class="link-pill" href="https://apps.apple.com/kz/app/bafa/id6762188171" target="_blank">iOS ↗</a>
+            <a class="link-pill" href="https://apps.apple.com/kz/app/k%C3%ABr-gi/id6762211277" target="_blank">Kër gi ↗</a>
           </div>
         </div>
 
-        <div class="card sys-item">
+        <div class="mini-app">
           <div>
-            <div class="sys-k">DESKTOP SOFTWARE · FFMPEG · YT-DLP</div>
-            <h3>Edising Commercial Video Clipper</h3>
-            <p>Windows/macOS desktop app clipping exact segments from 1,700+ video sites in 4K MP4 with batch naming &amp; lifetime licensing.</p>
+            <div class="k">React Native · Offline-First</div>
+            <h3>Helpkey &amp; Karv Cayman</h3>
+            <p>European offline emergency guide app + Grand Cayman fitness &amp; subscription app for Powah Ltd.</p>
           </div>
-          <div class="inline-links">
-            <a href="https://edising.pages.dev/" target="_blank">edising.pages.dev ↗</a>
-            <a href="https://github.com/Tahidur-Rahman/Edising" target="_blank">GitHub ↗</a>
+          <div class="project-links" style="border:none;padding:0;">
+            <a class="link-pill" href="https://apps.apple.com/kz/app/helpkey/id6753278721" target="_blank">Helpkey ↗</a>
+            <a class="link-pill" href="https://apps.apple.com/ca/app/karv-cayman/id6745929344" target="_blank">Karv Cayman ↗</a>
+          </div>
+        </div>
+
+        <div class="mini-app">
+          <div>
+            <div class="k">Desktop · Open Source</div>
+            <h3>Edising &amp; GitHub Repos</h3>
+            <p>Commercial Windows/macOS 4K video clipper (1,700+ sites) + 84+ public &amp; private repositories.</p>
+          </div>
+          <div class="project-links" style="border:none;padding:0;">
+            <a class="link-pill" href="https://edising.pages.dev/" target="_blank">Edising ↗</a>
+            <a class="link-pill" href="https://github.com/Tahidur-Rahman" target="_blank">GitHub ↗</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 1-PAGE CVS -->
-    <div id="cvs" class="sec-head">
-      <div>
-        <div class="sec-k">04 / Specialized 1-Page Resumes</div>
-        <h2>Download a <em>Tailored</em> CV</h2>
-      </div>
-    </div>
-    <section class="cv-row">
-      <div class="card cv-item">
+    <!-- INTERACTIVE LIVE DEMOS -->
+    <section id="demos" class="sec">
+      <div class="sec-head">
         <div>
-          <div class="sys-k">MOBILE &amp; WEB</div>
-          <h3>Mobile &amp; Web Developer CV</h3>
-          <p>React Native, Flutter, Kotlin, SwiftUI, Next.js, Node.js &amp; 33 live clickable links.</p>
+          <div class="eyebrow">Interactive Live Demos</div>
+          <h2>Click Through Live Templates</h2>
         </div>
-        <a class="btn" style="width:fit-content;" href="cv/Tahidur_Rahman_Mobile_Web_Developer_CV.pdf" target="_blank">Open 1-Page PDF ↗</a>
+        <p>Built for local restaurants, salons, gyms, and clinics — fast HTTPS mobile experiences you can test right now.</p>
       </div>
-      <div class="card cv-item">
-        <div>
-          <div class="sys-k">AI &amp; AUTOMATION</div>
-          <h3>AI Automation Specialist CV</h3>
-          <p>Multi-agent supervisors, Voice AI, Chrome MV3 extensions, MCP servers &amp; lead-gen.</p>
+
+      <div class="demos-grid">
+        <div class="demo-card">
+          <div>
+            <span class="demo-chip">Restaurants · Cafes · Bakeries</span>
+            <h3>Direct Mobile Ordering &amp; Table Booking</h3>
+            <p>0% commission pickup &amp; delivery menu with live cart, category tabs, and 2-tap table reservations — built to convert mobile visitors immediately.</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <a class="btn btn-dark btn-sm" href="demo-restaurant/" target="_blank">Launch Restaurant Demo ↗</a>
+            <a class="btn btn-sm" href="#book">Customize For My Site</a>
+          </div>
         </div>
-        <a class="btn" style="width:fit-content;" href="cv/Tahidur_Rahman_AI_Automation_Specialist_CV.pdf" target="_blank">Open 1-Page PDF ↗</a>
+
+        <div class="demo-card">
+          <div>
+            <span class="demo-chip green">Salons · Gyms · Clinics · Spas</span>
+            <h3>24/7 Online Appointment Booking</h3>
+            <p>Let clients select a service, pick a specialist and time slot, and confirm in 15 seconds on their phone with automated SMS/email reminders.</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <a class="btn btn-dark btn-sm" href="demo-booking/" target="_blank">Launch Booking Demo ↗</a>
+            <a class="btn btn-sm" href="#book">Customize For My Site</a>
+          </div>
+        </div>
       </div>
-      <div class="card cv-item">
+
+      <div class="launcher">
         <div>
-          <div class="sys-k">AI VIDEO PIPELINES</div>
-          <h3>AI Video Specialist CV</h3>
-          <p>Python/FFmpeg documentary engines, Remotion studios, @maptalestv &amp; Edising.</p>
+          <div style="font-size:12px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;">Instant Personalization</div>
+          <div style="font-size:16px;font-weight:700;margin-top:2px;">Preview either live demo with your own business name</div>
         </div>
-        <a class="btn" style="width:fit-content;" href="cv/Tahidur_Rahman_AI_Video_Specialist_CV.pdf" target="_blank">Open 1-Page PDF ↗</a>
+        <div class="launcher-form">
+          <input id="customBizInput" type="text" placeholder="Type your business name (e.g. Glow Salon)" />
+          <button class="btn btn-sm" type="button" onclick="openCustomDemo('demo-restaurant')">Restaurant Preview ↗</button>
+          <button class="btn btn-dark btn-sm" type="button" onclick="openCustomDemo('demo-booking')">Booking Preview ↗</button>
+        </div>
       </div>
     </section>
 
-    <!-- BOOK A 15-MIN CALL -->
-    <section id="book" class="card book-card">
-      <div>
-        <div class="sec-k">04 / Let's Build Together</div>
-        <h2>Book a Free <em>15-Min</em> Call</h2>
-        <p style="color:var(--muted);font-size:14.2px;margin:12px 0 18px;">
-          Need a mobile MVP, a fast bug/App Store rescue, an outdated business website upgraded, or an AI automation? Send a quick note—I usually reply within <strong>1 hour</strong>.
-        </p>
-        <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--dim);line-height:1.9;">
-          Email: <a href="mailto:mdtahidurrahman20@gmail.com" style="color:var(--gold);text-decoration:none;">mdtahidurrahman20@gmail.com</a><br/>
-          WhatsApp: <a href="https://wa.me/8801869665824" style="color:var(--gold);text-decoration:none;">+880 1869-665824</a>
+    <!-- DARK CONTRAST BAND: AI AUTOMATION & VIDEO -->
+    <section id="ai" class="dark-band">
+      <div class="sec-head" style="margin-bottom:32px;">
+        <div>
+          <div class="eyebrow">AI Agents &amp; Programmatic Video</div>
+          <h2>Autonomous Systems &amp; Media</h2>
+        </div>
+        <p>Beyond mobile &amp; web apps, I engineer custom AI phone receptionists, multi-agent supervisors, and code-rendered YouTube channels.</p>
+      </div>
+
+      <div class="ai-layout">
+        <div class="yt-shell">
+          <iframe
+            src="https://www.youtube.com/embed/UiXC7SSgI2U"
+            title="MapTales TV — Snake Island Brazil"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+            loading="lazy"
+          ></iframe>
+          <div class="yt-cap">
+            <strong>@maptalestv (54+ Live Shorts)</strong>
+            Code-rendered via Python, FFmpeg, 5-DOF satellite shaders, Kokoro TTS &amp; Whisper sync.
+          </div>
+        </div>
+
+        <div class="ai-cards">
+          <div class="ai-card">
+            <div>
+              <div class="k">Python · Multi-Agent</div>
+              <h3>Orchestrator Supervisor</h3>
+              <p>Standalone macOS desktop supervisor dispatching tasks across Claude Code, Antigravity &amp; browser workers with automated ≥ 9/10 QA gates.</p>
+            </div>
+            <div><a class="dark-link" href="https://github.com/Tahidur-Rahman" target="_blank">GitHub ↗</a></div>
+          </div>
+
+          <div class="ai-card">
+            <div>
+              <div class="k">Gemini · Twilio · SIP · Docker</div>
+              <h3>Kotha AI — Voice Receptionist</h3>
+              <p>Live-deployable AI phone receptionist answering customer calls in Bengali, booking appointments automatically, and logging transcripts.</p>
+            </div>
+            <div><a class="dark-link" href="#book">Request Voice AI Demo →</a></div>
+          </div>
+
+          <div class="ai-card">
+            <div>
+              <div class="k">Remotion · Chrome MV3</div>
+              <h3>PromptMotion &amp; Auto-Publishers</h3>
+              <p>Prompt-driven video studio + Chrome Manifest V3 extensions managing 9+ channels/pages, lead radars, and Meta Reels auto-filling.</p>
+            </div>
+            <div>
+              <a class="dark-link" href="https://www.youtube.com/@maptalestv" target="_blank">@maptalestv ↗</a>
+              <a class="dark-link" href="https://www.facebook.com/VastCount/" target="_blank">VastCount ↗</a>
+            </div>
+          </div>
+
+          <div class="ai-card">
+            <div>
+              <div class="k">Cloud Automation · Python</div>
+              <h3>24/7 Lead &amp; Reply Engine</h3>
+              <p>Cloud pipeline discovering local businesses, auditing live websites, personalizing outreach with Gemini, and drafting contextual replies in Gmail.</p>
+            </div>
+            <div><a class="dark-link" href="#book">Build One For Your Team →</a></div>
+          </div>
         </div>
       </div>
-      <div class="form">
-        <select id="q-type">
-          <option value="Mobile / Web App MVP">Mobile / Web App MVP</option>
-          <option value="Fast Bug Fix / App Store / Adalo Rescue">Fast Bug Fix / App Store / Adalo Rescue</option>
-          <option value="AI Agent / Chrome Extension / Voice AI">AI Agent / Chrome Extension / Voice AI</option>
-          <option value="Programmatic AI Video / Shorts Pipeline">Programmatic AI Video / Shorts Pipeline</option>
-          <option value="Website Upgrade / Local Business Booking">Website Upgrade / Local Business Booking</option>
+    </section>
+
+    <!-- TAILORED 1-PAGE CVS -->
+    <section id="cvs" class="sec">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">1-Page Resumes</div>
+          <h2>Download a Tailored CV</h2>
+        </div>
+        <p>Minimal, single-page PDFs with clickable live App Store, Play Store, and GitHub links.</p>
+      </div>
+
+      <div class="three-grid">
+        <div class="info-card">
+          <div>
+            <div class="k">Mobile &amp; Full-Stack Web</div>
+            <h3>Mobile &amp; Web Developer CV</h3>
+            <p>React Native, Flutter, Kotlin, SwiftUI, Next.js, Node.js, local business booking sites &amp; 33 clickable live links.</p>
+          </div>
+          <a class="btn btn-dark btn-sm" href="cv/Tahidur_Rahman_Mobile_Web_Developer_CV.pdf" target="_blank">Download PDF ↗</a>
+        </div>
+
+        <div class="info-card">
+          <div>
+            <div class="k">AI &amp; Workflow Automation</div>
+            <h3>AI Automation Specialist CV</h3>
+            <p>Python agents, Voice AI receptionists, Chrome MV3 extensions, MCP servers &amp; 24/7 cloud workflows.</p>
+          </div>
+          <a class="btn btn-dark btn-sm" href="cv/Tahidur_Rahman_AI_Automation_Specialist_CV.pdf" target="_blank">Download PDF ↗</a>
+        </div>
+
+        <div class="info-card">
+          <div>
+            <div class="k">Programmatic Video</div>
+            <h3>AI Video Specialist CV</h3>
+            <p>Remotion, Python/FFmpeg rendering, 5-DOF satellite shaders, Kokoro TTS, Whisper &amp; 54+ live Shorts.</p>
+          </div>
+          <a class="btn btn-dark btn-sm" href="cv/Tahidur_Rahman_AI_Video_Specialist_CV.pdf" target="_blank">Download PDF ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOOK A CALL / CONTACT -->
+    <section id="book" class="book-box">
+      <div>
+        <div class="eyebrow">Start a Project</div>
+        <h2>Let's ship your app, site, or automation.</h2>
+        <p>Tell me what you're building or what's currently broken — I reply within 1 hour with a clear plan, fixed-price estimate, or a quick free mockup.</p>
+        <div class="contact-pills">
+          <a class="btn btn-dark btn-sm" href="https://wa.me/8801869665824" target="_blank" rel="noopener">WhatsApp +880 1869-665824 ↗</a>
+          <button class="btn btn-sm" type="button" onclick="copyEmail(this)">Copy mdtahidurrahman20@gmail.com</button>
+          <a class="btn btn-sm" href="https://www.fiverr.com/tahidur__rahman?public_mode=true" target="_blank">Fiverr 5.0/5 ↗</a>
+          <a class="btn btn-sm" href="https://www.upwork.com/freelancers/~0172768fad6c6495e4" target="_blank">Upwork 100% ↗</a>
+        </div>
+      </div>
+
+      <form class="form-grid" onsubmit="sendInquiry(event)">
+        <div class="form-row">
+          <input id="fName" type="text" placeholder="Your name" required />
+          <input id="fEmail" type="email" placeholder="Your email" required />
+        </div>
+        <select id="fType">
+          <option>Mobile App (React Native / Flutter / iOS &amp; Android)</option>
+          <option>Modern Business Website / Online Booking &amp; Ordering</option>
+          <option>AI Agent / Workflow / Chrome Extension Automation</option>
+          <option>Programmatic AI Video / Shorts Pipeline</option>
+          <option>Urgent Bug Fix / App Store Rescue</option>
         </select>
-        <input id="q-time" type="text" placeholder="Preferred day/time &amp; timezone (e.g., Wed 11am EST)" />
-        <textarea id="q-note" rows="3" placeholder="1-sentence summary of what you need..."></textarea>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <button class="btn primary" style="flex:1;justify-content:center;" onclick="bookWA()">Book via WhatsApp →</button>
-          <button class="btn" style="flex:1;justify-content:center;" onclick="bookMail()">Book via Email</button>
-        </div>
-      </div>
+        <textarea id="fMsg" rows="3" placeholder="Briefly describe your project or link your current site/app..."></textarea>
+        <button class="btn btn-dark" type="submit" style="width:100%;">Send Project Inquiry →</button>
+      </form>
     </section>
 
     <footer>
-      <div><strong>Tahidur Rahman</strong> · M.Sc. in Physics · Global Remote Developer</div>
-      <div>
-        <a href="https://github.com/Tahidur-Rahman" target="_blank">GitHub</a> ·
-        <a href="https://www.linkedin.com/in/tahidur-rahman/" target="_blank">LinkedIn</a> ·
-        <a href="https://www.fiverr.com/tahidur__rahman?public_mode=true" target="_blank">Fiverr</a> ·
-        <a href="https://www.upwork.com/freelancers/~0172768fad6c6495e4" target="_blank">Upwork</a>
+      <div>© 2026 Tahidur Rahman · Chattogram, Bangladesh (Remote Worldwide)</div>
+      <div style="display:flex;gap:18px;flex-wrap:wrap;">
+        <a href="https://github.com/Tahidur-Rahman" target="_blank">GitHub</a>
+        <a href="https://www.linkedin.com/in/tahidur-rahman/" target="_blank">LinkedIn</a>
+        <a href="https://www.youtube.com/@maptalestv" target="_blank">YouTube</a>
+        <a href="mailto:mdtahidurrahman20@gmail.com">Email</a>
       </div>
     </footer>
   </main>
 
-  <!-- NASA 2K 3D EARTH-AT-NIGHT + FRESNEL SHADER -->
-  <script type="module">
-    import * as THREE from 'https://unpkg.com/three@0.169.0/build/three.module.js';
-
-    const canvas = document.getElementById('globe-canvas');
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
-    camera.position.z = 5.75;
-
-    function resize() {
-      const w = canvas.clientWidth || 520;
-      const h = canvas.clientHeight || 495;
-      renderer.setSize(w, h, false);
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-    }
-    resize();
-
-    const starCount = 500;
-    const starPos = new Float32Array(starCount * 3);
-    for (let i = 0; i < starCount; i++) {
-      starPos[i * 3] = (Math.random() - 0.5) * 28;
-      starPos[i * 3 + 1] = (Math.random() - 0.5) * 22;
-      starPos[i * 3 + 2] = -4 - Math.random() * 14;
-    }
-    const sGeo = new THREE.BufferGeometry();
-    sGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
-    scene.add(new THREE.Points(sGeo, new THREE.PointsMaterial({ color: 0xe2e8f0, size: 0.04, transparent: true, opacity: 0.5 })));
-
-    const globeGroup = new THREE.Group();
-    scene.add(globeGroup);
-
-    const R = 1.74;
-    const loader = new THREE.TextureLoader();
-    const nightTex = loader.load('img/earth-night.jpg');
-    nightTex.colorSpace = THREE.SRGBColorSpace;
-    const bumpTex = loader.load('img/earth-topology.png');
-
-    const earthMat = new THREE.MeshStandardMaterial({
-      map: nightTex,
-      bumpMap: bumpTex,
-      bumpScale: 0.045,
-      roughness: 0.72,
-      metalness: 0.12,
-      emissiveMap: nightTex,
-      emissive: new THREE.Color(0xffd996),
-      emissiveIntensity: 0.95,
-    });
-    globeGroup.add(new THREE.Mesh(new THREE.SphereGeometry(R, 64, 64), earthMat));
-
-    const atmoMat = new THREE.ShaderMaterial({
-      vertexShader: `varying vec3 vNormal; void main() { vNormal = normalize(normalMatrix * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
-      fragmentShader: `varying vec3 vNormal; void main() { float i = pow(0.68 - dot(vNormal, vec3(0.0, 0.0, 1.0)), 3.2); gl_FragColor = vec4(0.32, 0.62, 0.98, 1.0) * i * 0.95 + vec4(0.90, 0.72, 0.41, 1.0) * i * 0.35; }`,
-      blending: THREE.AdditiveBlending,
-      side: THREE.BackSide,
-      transparent: true,
-    });
-    globeGroup.add(new THREE.Mesh(new THREE.SphereGeometry(R * 1.14, 64, 64), atmoMat));
-
-    function latLonToVec3(lat, lon, radius = R * 1.012) {
-      const phi = (90 - lat) * (Math.PI / 180);
-      const theta = (lon + 180) * (Math.PI / 180);
-      return new THREE.Vector3(-radius * Math.sin(phi) * Math.cos(theta), radius * Math.cos(phi), radius * Math.sin(phi) * Math.sin(theta));
-    }
-
-    const homePos = latLonToVec3(22.35, 91.78);
-    const homeMesh = new THREE.Mesh(new THREE.SphereGeometry(0.052, 16, 16), new THREE.MeshBasicMaterial({ color: 0x34d399 }));
-    homeMesh.position.copy(homePos);
-    globeGroup.add(homeMesh);
-
-    const clients = [
-      { region: "Detroit & Indianapolis, USA", proj: "Indianapolis Motor Speedway · Cardware", stat: "4.4/5 (1.3K+ App Store reviews) · CatalystXL", lat: 41.2, lon: -84.5 },
-      { region: "Dakar, Senegal", proj: "BAFA 3-App Suite & Kër gi", stat: "Customer, Vendor & Courier Flutter ecosystem", lat: 14.7, lon: -17.4 },
-      { region: "Singapore", proj: "Munched — AI Nutrition Scanner", stat: "AI barcode & ingredient scanner on iOS/Android", lat: 1.35, lon: 103.8 },
-      { region: "Germany / Europe", proj: "Helpkey & Zeitläufe GPS Walks", stat: "Offline medical app & 2x 5.0/5 Upwork contracts", lat: 51.1, lon: 10.4 },
-      { region: "Grand Cayman", proj: "Karv Cayman & Cayman Spotlight", stat: "Fitness, gym access & subscriptions (Powah Ltd)", lat: 19.3, lon: -81.25 },
-      { region: "United Kingdom", proj: "Wayder Ride-Hailing Platform", stat: "RN 0.82 + Laravel 530-commit audit & UK gating", lat: 52.5, lon: -1.5 },
-    ];
-
-    const arcDots = [];
-    clients.forEach((c) => {
-      const dest = latLonToVec3(c.lat, c.lon);
-      const pin = new THREE.Mesh(new THREE.SphereGeometry(0.046, 16, 16), new THREE.MeshBasicMaterial({ color: 0xe5b869 }));
-      pin.position.copy(dest);
-      globeGroup.add(pin);
-
-      const mid = homePos.clone().add(dest).multiplyScalar(0.5);
-      const dist = homePos.distanceTo(dest);
-      mid.normalize().multiplyScalar(R + 0.34 + dist * 0.22);
-      const curve = new THREE.QuadraticBezierCurve3(homePos, mid, dest);
-      globeGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(curve.getPoints(54)), new THREE.LineBasicMaterial({ color: 0xe5b869, transparent: true, opacity: 0.65 })));
-
-      const pulse = new THREE.Mesh(new THREE.SphereGeometry(0.028, 12, 12), new THREE.MeshBasicMaterial({ color: 0xffffff }));
-      globeGroup.add(pulse);
-      arcDots.push({ mesh: pulse, curve, offset: Math.random() });
-    });
-
-    scene.add(new THREE.AmbientLight(0xdbeafe, 0.75));
-    const sun = new THREE.DirectionalLight(0xfff1d6, 1.5);
-    sun.position.set(5, 3, 5);
-    scene.add(sun);
-
-    let isDragging = false, prevX = 0, prevY = 0;
-    let targetRotY = -(-84.5 + 90) * (Math.PI / 180), targetRotX = 0.42;
-    let autoSpin = true;
-
-    function focusClient(idx) {
-      const c = clients[idx];
-      autoSpin = false;
-      targetRotY = -(c.lon + 90) * (Math.PI / 180);
-      targetRotX = Math.max(-0.55, Math.min(0.65, c.lat * (Math.PI / 180) * 0.7));
-      document.getElementById('hud-region').textContent = c.region;
-      document.getElementById('hud-proj').textContent = c.proj;
-      document.getElementById('hud-stat').textContent = c.stat;
-      document.querySelectorAll('.r-pill').forEach((b, i) => b.classList.toggle('active', i === idx));
-    }
-
-    document.querySelectorAll('.r-pill').forEach((btn) => btn.addEventListener('click', () => focusClient(Number(btn.dataset.idx))));
-    canvas.addEventListener('pointerdown', (e) => { isDragging = true; autoSpin = false; prevX = e.clientX; prevY = e.clientY; });
-    window.addEventListener('pointerup', () => { isDragging = false; });
-    window.addEventListener('pointermove', (e) => {
-      if (!isDragging) return;
-      targetRotY += (e.clientX - prevX) * 0.007;
-      targetRotX = Math.max(-0.9, Math.min(0.9, targetRotX + (e.clientY - prevY) * 0.007));
-      prevX = e.clientX; prevY = e.clientY;
-    });
-
-    const clock = new THREE.Clock();
-    function animate() {
-      requestAnimationFrame(animate);
-      const t = clock.getElapsedTime();
-      if (autoSpin) targetRotY += 0.002;
-      globeGroup.rotation.y += (targetRotY - globeGroup.rotation.y) * 0.065;
-      globeGroup.rotation.x += (targetRotX - globeGroup.rotation.x) * 0.065;
-      arcDots.forEach((d) => d.mesh.position.copy(d.curve.getPoint((t * 0.25 + d.offset) % 1)));
-      renderer.render(scene, camera);
-    }
-    animate();
-    window.addEventListener('resize', resize);
-  </script>
-
-  <!-- INTERACTIVE 3D STUDIO STAGE + CLOCK + BOOKING -->
   <script>
-    function updateClock() {
-      const t = new Date().toLocaleTimeString('en-US', { timeZone: 'Asia/Dhaka', hour: '2-digit', minute: '2-digit' });
-      document.getElementById('live-clock').textContent = `Chattogram · ${t} UTC+6`;
-    }
-    updateClock();
-    setInterval(updateClock, 30000);
-
-    document.querySelectorAll('.card').forEach((c) => {
-      c.addEventListener('mousemove', (e) => {
-        const r = c.getBoundingClientRect();
-        c.style.setProperty('--mx', `${e.clientX - r.left}px`);
-        c.style.setProperty('--my', `${e.clientY - r.top}px`);
-      });
-    });
-
-    const APPS = {
-      ims: {
-        img: 'img/indianapolis-motor-speedway.png',
-        meta: '<strong>Indianapolis Motor Speedway</strong> — React Native · CatalystXL (USA) · 4.4/5 (1.3K+ App Store reviews)',
-        links: [['App Store ↗', 'https://apps.apple.com/us/app/indianapolis-motor-speedway/id646494809']],
-      },
-      dgp: {
-        img: 'img/detroit-grand-prix.png',
-        meta: '<strong>Detroit Grand Prix</strong> — React Native · Official race-weekend guide, interactive circuit map &amp; tickets',
-        links: [
-          ['App Store ↗', 'https://apps.apple.com/us/app/detroit-gp/id1669570708'],
-          ['Google Play ↗', 'https://play.google.com/store/apps/details?id=com.catalystxl.detroitgp&hl=en'],
-        ],
-      },
-      cbiz: {
-        img: 'img/cbiz-solutions.png',
-        meta: '<strong>CBIZ Solutions</strong> — React Native · Enterprise client &amp; executive app delivered via CatalystXL',
-        links: [['CatalystXL ↗', 'https://catalystxl.com']],
-      },
-      nbl: {
-        img: 'img/national-business-league.png',
-        meta: '<strong>National Business League</strong> — React Native · Conference, member profiles &amp; BBE certification app',
-        links: [['CatalystXL ↗', 'https://catalystxl.com']],
-      },
-      maha: {
-        img: 'img/munched-ingredient-ai.png',
-        meta: '<strong>MAHA AI — Ingredient Scanner</strong> — React Native · Camera nutrition label decoder, health score &amp; scan history',
-        links: [['GitHub Profile ↗', 'https://github.com/Tahidur-Rahman']],
-      },
-      zeitlaufe: {
-        img: 'img/zeitlaufe-audio-guide.png',
-        meta: '<strong>Zeitläufe</strong> — React Native · German GPS historical audio-walk app (2x 5.0/5 Upwork contracts)',
-        links: [['APKPure Listing ↗', 'https://apkpure.com/zeitlaufe/com.zeitlaufe.app']],
-      },
-    };
-
-    const stageImg = document.getElementById('stage-img');
-    const stageMeta = document.getElementById('stage-meta');
-    const stageLinks = document.getElementById('stage-links');
-    const stageFrame = document.getElementById('stage-frame');
-
-    document.querySelectorAll('.app-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.app-btn').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        const app = APPS[btn.dataset.key];
-        stageImg.style.opacity = '0.2';
-        setTimeout(() => {
-          stageImg.src = app.img;
-          stageMeta.innerHTML = app.meta;
-          stageLinks.innerHTML = app.links
-            .map(([l, u], i) => `<a class="btn ${i === 0 ? 'primary' : ''}" href="${u}" target="_blank" rel="noopener">${l}</a>`)
-            .join('');
-          stageImg.style.opacity = '1';
-        }, 120);
-      });
-    });
-
-    stageFrame.addEventListener('mousemove', (e) => {
-      const r = stageFrame.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - 0.5;
-      const y = (e.clientY - r.top) / r.height - 0.5;
-      stageFrame.style.transform = `rotateY(${x * 10}deg) rotateX(${-y * 8}deg)`;
-    });
-    stageFrame.addEventListener('mouseleave', () => { stageFrame.style.transform = 'rotateY(0deg) rotateX(0deg)'; });
-
-    function bookingMsg() {
-      const type = document.getElementById('q-type').value;
-      const time = document.getElementById('q-time').value.trim() || 'flexible';
-      const note = document.getElementById('q-note').value.trim() || 'Would love to discuss a project.';
-      return `Hi Tahidur! I'd like to book a 15-min call.\n• Project: ${type}\n• Preferred time: ${time}\n• Details: ${note}`;
-    }
-    window.bookWA = () => window.open(`https://wa.me/8801869665824?text=${encodeURIComponent(bookingMsg())}`, '_blank');
-    window.bookMail = () => {
-      const subj = `15-Min Project Call — ${document.getElementById('q-type').value}`;
-      window.location.href = `mailto:mdtahidurrahman20@gmail.com?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(bookingMsg())}`;
-    };
     function openCustomDemo(path) {
       const val = (document.getElementById('customBizInput').value || '').trim();
       const url = val ? `${path}/?biz=${encodeURIComponent(val)}` : `${path}/`;
       window.open(url, '_blank', 'noopener');
+    }
+
+    function copyEmail(btn) {
+      navigator.clipboard.writeText('mdtahidurrahman20@gmail.com').then(() => {
+        const orig = btn.textContent;
+        btn.textContent = 'Copied! ✓';
+        setTimeout(() => { btn.textContent = orig; }, 2200);
+      });
+    }
+
+    function sendInquiry(e) {
+      e.preventDefault();
+      const name = document.getElementById('fName').value.trim();
+      const email = document.getElementById('fEmail').value.trim();
+      const type = document.getElementById('fType').value;
+      const msg = document.getElementById('fMsg').value.trim();
+      const subj = encodeURIComponent(`Project Inquiry (${type}) — ${name}`);
+      const body = encodeURIComponent(`Hi Tahidur,\n\nName: ${name}\nEmail: ${email}\nProject: ${type}\n\nDetails:\n${msg || 'Would love to schedule a quick 15-min call.'}\n`);
+      window.location.href = `mailto:mdtahidurrahman20@gmail.com?subject=${subj}&body=${body}`;
     }
   </script>
 </body>
