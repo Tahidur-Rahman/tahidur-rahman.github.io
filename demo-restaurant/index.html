@@ -3,134 +3,148 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ember &amp; Olive Bistro — Live Mobile Ordering &amp; Reservation Demo | Built by Tahidur Rahman</title>
+  <title>Ember &amp; Olive — Modern Restaurant Ordering &amp; Table Booking | Built by Tahidur Rahman</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0f0e0d;
-      --card: #1a1816;
-      --border: #2c2824;
-      --gold: #e5a93c;
-      --gold-soft: rgba(229, 169, 60, 0.14);
-      --text: #f7f4ef;
-      --muted: #a9a29a;
-      --green: #22c55e;
+      --bg: #0B0A09;
+      --surface: #141210;
+      --surface-2: #1C1916;
+      --border: rgba(255, 255, 255, 0.09);
+      --gold: #E8B86D;
+      --gold-dim: rgba(232, 184, 109, 0.14);
+      --ivory: #FAF7F2;
+      --muted: #A39B90;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      padding-bottom: 90px;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg); color: var(--ivory); line-height: 1.55; padding-bottom: 96px;
+      -webkit-font-smoothing: antialiased;
     }
-    .demo-bar {
-      position: sticky; top: 0; z-index: 60;
-      background: linear-gradient(90deg, #111827, #1f2937);
-      border-bottom: 1px solid rgba(255,255,255,0.12);
-      padding: 10px 16px;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
-      font-size: 13px;
-    }
-    .demo-bar strong { color: #fbbf24; }
-    .demo-bar a {
-      background: #fbbf24; color: #111827; font-weight: 700; text-decoration: none;
-      padding: 6px 14px; border-radius: 999px; font-size: 12px; white-space: nowrap;
-    }
-    .demo-bar a:hover { filter: brightness(1.08); }
-    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 18px; }
-    .hero {
-      padding: 46px 0 34px;
+    .top-bar {
+      position: sticky; top: 0; z-index: 80;
+      background: rgba(11, 10, 9, 0.88); backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
-      display: grid; grid-template-columns: 1.25fr 0.9fr; gap: 28px; align-items: center;
+      padding: 10px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      font-size: 12.5px;
     }
-    @media (max-width: 820px) { .hero { grid-template-columns: 1fr; padding: 28px 0; } }
-    .badge {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: var(--gold-soft); color: var(--gold); border: 1px solid rgba(229,169,60,0.3);
-      font-size: 12px; font-weight: 600; padding: 5px 12px; border-radius: 999px; margin-bottom: 14px;
+    .top-bar strong { color: var(--gold); }
+    .top-cta {
+      background: var(--gold); color: #141210; font-weight: 700; text-decoration: none;
+      padding: 7px 15px; border-radius: 999px; font-size: 12px; white-space: nowrap;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+
+    /* HERO */
+    .hero {
+      margin-top: 22px;
+      border-radius: 28px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background:
+        linear-gradient(105deg, rgba(11, 10, 9, 0.94) 40%, rgba(11, 10, 9, 0.55) 100%),
+        url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1400&q=80") center/cover no-repeat;
+      padding: 56px 46px;
+      display: grid; grid-template-columns: 1.2fr 0.85fr; gap: 36px; align-items: center;
+    }
+    @media (max-width: 860px) { .hero { grid-template-columns: 1fr; padding: 32px 22px; } }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--gold-dim); border: 1px solid rgba(232, 184, 109, 0.35);
+      color: var(--gold); font-size: 12px; font-weight: 600; padding: 5px 13px; border-radius: 999px; margin-bottom: 18px;
     }
     h1 {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(32px, 5vw, 48px); line-height: 1.12; margin-bottom: 12px;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(40px, 5.5vw, 66px); font-weight: 700; line-height: 1.02; margin-bottom: 14px;
     }
-    .hero p { color: var(--muted); font-size: 15px; max-width: 520px; margin-bottom: 22px; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .hero p { color: #D6CFC5; font-size: 15.5px; max-width: 490px; margin-bottom: 26px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
     .btn {
-      border: none; cursor: pointer; font-weight: 600; font-size: 14px;
-      padding: 12px 20px; border-radius: 10px; transition: transform .12s ease, opacity .12s ease;
-      text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+      border: none; cursor: pointer; font-weight: 600; font-size: 14px; font-family: inherit;
+      padding: 12px 22px; border-radius: 999px; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+      transition: transform .15s ease, filter .15s ease;
     }
-    .btn:active { transform: scale(0.98); }
-    .btn-primary { background: var(--gold); color: #161310; }
-    .btn-ghost { background: var(--card); color: var(--text); border: 1px solid var(--border); }
-    .reserve-card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 22px;
+    .btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    .btn-gold { background: var(--gold); color: #141210; }
+    .btn-glass { background: rgba(255,255,255,0.08); color: var(--ivory); border: 1px solid rgba(255,255,255,0.18); backdrop-filter: blur(10px); }
+
+    /* GLASS RESERVATION CARD */
+    .res-card {
+      background: rgba(20, 18, 16, 0.86); backdrop-filter: blur(18px);
+      border: 1px solid rgba(255,255,255,0.14); border-radius: 22px; padding: 26px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.45);
     }
-    .reserve-card h2 { font-size: 17px; margin-bottom: 4px; }
-    .reserve-card .sub { color: var(--muted); font-size: 12.5px; margin-bottom: 14px; }
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
-    .field label { display: block; font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
+    .res-card h2 { font-family: "Cormorant Garamond", serif; font-size: 26px; margin-bottom: 4px; }
+    .res-card .sub { font-size: 12.5px; color: var(--muted); margin-bottom: 16px; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .field label { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 5px; }
     .field select, .field input {
-      width: 100%; background: #12100e; border: 1px solid var(--border); color: var(--text);
-      padding: 10px 11px; border-radius: 8px; font-size: 13.5px; font-family: inherit;
+      width: 100%; background: rgba(11, 10, 9, 0.85); border: 1px solid var(--border); color: var(--ivory);
+      padding: 10px 12px; border-radius: 10px; font-size: 13.5px; font-family: inherit;
     }
-    .times { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-    .time-pill {
-      background: #12100e; border: 1px solid var(--border); color: var(--text);
-      padding: 7px 12px; border-radius: 8px; font-size: 12.5px; cursor: pointer;
+    .slots { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .slot {
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border); color: var(--ivory);
+      padding: 7px 13px; border-radius: 999px; font-size: 12.5px; cursor: pointer; font-weight: 500;
     }
-    .time-pill.active { background: var(--gold); color: #161310; border-color: var(--gold); font-weight: 700; }
-    .section-head {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
-      margin: 34px 0 18px;
-    }
-    .section-head h2 { font-family: 'Playfair Display', Georgia, serif; font-size: 28px; }
+    .slot.active { background: var(--gold); color: #141210; border-color: var(--gold); font-weight: 700; }
+
+    /* MENU SECTION */
+    .sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 14px; margin: 46px 0 22px; }
+    .sec-head h2 { font-family: "Cormorant Garamond", serif; font-size: 38px; }
     .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
     .tab {
-      background: var(--card); border: 1px solid var(--border); color: var(--muted);
-      padding: 8px 15px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer;
+      background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+      padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer;
     }
-    .tab.active { background: var(--gold); color: #161310; border-color: var(--gold); }
-    .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
+    .tab.active { background: var(--gold); color: #141210; border-color: var(--gold); }
+    .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 18px; }
     .dish {
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px;
-      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px; overflow: hidden;
+      display: flex; flex-direction: column; justify-content: space-between;
+      transition: transform .2s ease, border-color .2s ease;
     }
+    .dish:hover { transform: translateY(-3px); border-color: rgba(232, 184, 109, 0.35); }
+    .dish-img { height: 175px; width: 100%; object-fit: cover; display: block; }
+    .dish-body { padding: 18px 20px 20px; display: flex; flex-direction: column; flex: 1; justify-content: space-between; gap: 14px; }
     .dish-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-    .dish h3 { font-size: 16px; }
-    .price { color: var(--gold); font-weight: 700; font-size: 15px; white-space: nowrap; }
-    .dish p { color: var(--muted); font-size: 13px; }
+    .dish h3 { font-size: 16.5px; font-weight: 600; }
+    .price { color: var(--gold); font-weight: 700; font-size: 15.5px; }
+    .dish p { color: var(--muted); font-size: 13px; margin-top: 5px; }
     .dish-foot { display: flex; justify-content: space-between; align-items: center; }
-    .tag { font-size: 11px; color: var(--muted); background: #12100e; padding: 3px 8px; border-radius: 6px; border: 1px solid var(--border); }
+    .tag { font-size: 11px; color: var(--muted); background: var(--surface-2); padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); }
     .add-btn {
-      background: var(--gold-soft); color: var(--gold); border: 1px solid rgba(229,169,60,0.35);
-      padding: 7px 14px; border-radius: 8px; font-weight: 600; font-size: 12.5px; cursor: pointer;
+      background: var(--gold-dim); color: var(--gold); border: 1px solid rgba(232, 184, 109, 0.38);
+      padding: 7px 15px; border-radius: 999px; font-weight: 600; font-size: 12.5px; cursor: pointer;
     }
-    .add-btn:hover { background: var(--gold); color: #161310; }
+    .add-btn:hover { background: var(--gold); color: #141210; }
+
     .cart-bar {
-      position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
-      width: min(640px, calc(100% - 28px)); z-index: 50;
-      background: #1c1916; border: 1px solid var(--gold); border-radius: 14px;
-      padding: 12px 16px; display: none; justify-content: space-between; align-items: center; gap: 12px;
-      box-shadow: 0 14px 40px rgba(0,0,0,0.55);
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+      width: min(640px, calc(100% - 28px)); z-index: 60;
+      background: rgba(20, 18, 16, 0.94); backdrop-filter: blur(16px);
+      border: 1px solid var(--gold); border-radius: 18px; padding: 13px 18px;
+      display: none; justify-content: space-between; align-items: center; gap: 12px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
     }
     .cart-bar.show { display: flex; }
     .toast {
-      position: fixed; top: 64px; right: 18px; z-index: 80;
+      position: fixed; top: 64px; right: 18px; z-index: 90;
       background: #14532d; color: #dcfce7; border: 1px solid #22c55e;
-      padding: 12px 16px; border-radius: 10px; font-size: 13.5px; font-weight: 600;
-      display: none; max-width: 340px; box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+      padding: 12px 16px; border-radius: 12px; font-size: 13.5px; font-weight: 600;
+      display: none; max-width: 340px;
     }
     .toast.show { display: block; }
   </style>
 </head>
 <body>
-  <div class="demo-bar">
-    <div id="demoBanner"><strong>LIVE INTERACTIVE DEMO</strong> — Built by <a href="https://tahidur-rahman.github.io" style="background:none;color:#fff;padding:0;text-decoration:underline;">Tahidur Rahman</a> · Mobile Ordering &amp; Table Booking Template (HTTPS + Mobile-First)</div>
-    <a href="https://tahidur-rahman.github.io/#book">Want this live on your site? Book 10-min call →</a>
+  <div class="top-bar">
+    <div id="demoBanner"><strong>LIVE INTERACTIVE PREVIEW</strong> — Built by <a href="https://tahidur-rahman.github.io" style="color:#fff;text-decoration:underline;">Tahidur Rahman</a></div>
+    <a class="top-cta" href="https://tahidur-rahman.github.io/#book">Book a Free 10-Min Call →</a>
   </div>
 
   <div id="toast" class="toast"></div>
@@ -138,19 +152,19 @@
   <div class="wrap">
     <section class="hero">
       <div>
-        <div class="badge" id="bizBadge">● Open Today · 11:00 AM – 10:30 PM · 0% Commission Direct Ordering</div>
-        <h1 id="bizHeading">Ember &amp; Olive Bistro</h1>
-        <p>Wood-fired seasonal plates, house-made pasta, and craft espresso. Order directly from your phone for 20-minute pickup or reserve a table in 2 taps.</p>
-        <div class="hero-actions">
-          <a href="#menu" class="btn btn-primary">Order Direct (Pickup / Delivery)</a>
-          <a href="https://tahidur-rahman.github.io" class="btn btn-ghost">← Back to Tahidur's Portfolio</a>
+        <div class="pill">● Open Today · Direct Pickup &amp; 2-Tap Table Booking</div>
+        <h1 id="bizHeading">Ember &amp; Olive</h1>
+        <p>Wood-fired seasonal plates, house-made pasta, and craft espresso. Order directly from your phone with 0% third-party fees or reserve a table in seconds.</p>
+        <div class="btn-row">
+          <a href="#menu" class="btn btn-gold">Order Direct</a>
+          <a href="https://tahidur-rahman.github.io" class="btn btn-glass">← Tahidur's Portfolio</a>
         </div>
       </div>
 
-      <div class="reserve-card">
-        <h2>Instant Table Reservation</h2>
-        <div class="sub">Instant SMS &amp; email confirmation — no phone hold needed.</div>
-        <div class="form-grid">
+      <div class="res-card">
+        <h2>Reserve a Table</h2>
+        <div class="sub">Instant SMS confirmation · No phone hold</div>
+        <div class="grid2">
           <div class="field">
             <label>Guests</label>
             <select id="guests">
@@ -165,24 +179,24 @@
             <input type="date" id="resDate" />
           </div>
         </div>
-        <div class="times" id="timeSlots">
-          <button class="time-pill active" type="button">6:00 PM</button>
-          <button class="time-pill" type="button">6:45 PM</button>
-          <button class="time-pill" type="button">7:30 PM</button>
-          <button class="time-pill" type="button">8:15 PM</button>
+        <div class="slots" id="timeSlots">
+          <button class="slot active" type="button">6:00 PM</button>
+          <button class="slot" type="button">6:45 PM</button>
+          <button class="slot" type="button">7:30 PM</button>
+          <button class="slot" type="button">8:15 PM</button>
         </div>
-        <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="bookTable()">Confirm Table in 1 Tap</button>
+        <button class="btn btn-gold" style="width:100%;justify-content:center;" onclick="bookTable()">Confirm Reservation</button>
       </div>
     </section>
 
     <section id="menu">
-      <div class="section-head">
-        <h2>Direct Order Menu</h2>
+      <div class="sec-head">
+        <h2>Seasonal Menu</h2>
         <div class="tabs" id="catTabs">
           <button class="tab active" data-cat="all">All Dishes</button>
           <button class="tab" data-cat="mains">Wood-Fired Mains</button>
           <button class="tab" data-cat="starters">Starters</button>
-          <button class="tab" data-cat="drinks">Drinks &amp; Coffee</button>
+          <button class="tab" data-cat="drinks">Coffee &amp; Drinks</button>
         </div>
       </div>
       <div class="menu-grid" id="menuGrid"></div>
@@ -192,60 +206,56 @@
   <div class="cart-bar" id="cartBar">
     <div>
       <strong id="cartCount">0 items</strong> · <span id="cartTotal" style="color:var(--gold);font-weight:700;">$0.00</span>
-      <div style="font-size:11.5px;color:var(--muted);">Ready for pickup in ~20 mins · Direct Apple Pay / Stripe</div>
+      <div style="font-size:11.5px;color:var(--muted);">Ready for pickup in ~20 mins · Apple Pay / Card</div>
     </div>
-    <button class="btn btn-primary" onclick="checkout()">Checkout Demo →</button>
+    <button class="btn btn-gold" onclick="checkout()">Checkout →</button>
   </div>
 
   <script>
     const MENU = [
-      { id: 1, cat: 'mains', name: 'Truffle Mushroom Rigatoni', price: 22.00, tag: 'Best Seller', desc: 'House-made bronze-die rigatoni, roasted cremini, aged parmigiano, black truffle oil.' },
-      { id: 2, cat: 'mains', name: 'Chargrilled Harissa Salmon', price: 27.50, tag: 'Gluten-Free', desc: 'Wild Atlantic salmon, charred broccolini, lemon-herb couscous, preserved citrus glaze.' },
-      { id: 3, cat: 'mains', name: 'Wood-Fired Margherita', price: 18.00, tag: '48h Sourdough', desc: 'San Marzano tomato, fior di latte mozzarella, fresh basil, cold-pressed olive oil.' },
-      { id: 4, cat: 'starters', name: 'Whipped Burrata & Hot Honey', price: 14.50, tag: 'Vegetarian', desc: 'Creamy Pugliese burrata, charred sourdough, chili-infused wildflower honey, pistachio.' },
-      { id: 5, cat: 'starters', name: 'Crispy Calamari & Yuzu Aioli', price: 15.00, tag: 'Chef Pick', desc: 'Light rice-flour crust, pickled jalapenos, fresh herbs, bright yuzu-garlic dip.' },
-      { id: 6, cat: 'drinks', name: 'Iced Brown Sugar Oat Latte', price: 6.50, tag: 'House Roast', desc: 'Double-shot single-origin espresso, house cinnamon-brown sugar syrup, oat milk.' }
+      { id: 1, cat: 'mains', name: 'Truffle Mushroom Rigatoni', price: 22.00, tag: 'Best Seller', img: 'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=700&q=80', desc: 'Bronze-die rigatoni, roasted cremini, aged parmigiano, black truffle oil.' },
+      { id: 2, cat: 'mains', name: 'Chargrilled Atlantic Salmon', price: 27.50, tag: 'Gluten-Free', img: 'https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=700&q=80', desc: 'Wild salmon, charred broccolini, herb couscous, preserved citrus glaze.' },
+      { id: 3, cat: 'mains', name: 'Wood-Fired Margherita', price: 18.00, tag: '48h Sourdough', img: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=700&q=80', desc: 'San Marzano tomato, fior di latte mozzarella, fresh basil, olive oil.' },
+      { id: 4, cat: 'starters', name: 'Whipped Burrata & Hot Honey', price: 14.50, tag: 'Vegetarian', img: 'https://images.unsplash.com/photo-1541529086526-db283c563270?auto=format&fit=crop&w=700&q=80', desc: 'Creamy burrata, charred sourdough, chili wildflower honey, pistachio.' },
+      { id: 5, cat: 'starters', name: 'Crispy Calamari & Yuzu Aioli', price: 15.00, tag: 'Chef Pick', img: 'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=700&q=80', desc: 'Light rice-flour crust, fresh herbs, bright yuzu-garlic dip.' },
+      { id: 6, cat: 'drinks', name: 'Iced Brown Sugar Oat Latte', price: 6.50, tag: 'House Roast', img: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=700&q=80', desc: 'Double-shot single-origin espresso, house brown sugar syrup, oat milk.' }
     ];
-    let activeCat = 'all';
-    let cart = [];
-    let selectedTime = '6:00 PM';
-
+    let activeCat = 'all', cart = [], selectedTime = '6:00 PM';
     document.getElementById('resDate').valueAsDate = new Date();
 
-    // Dynamic ?biz= personalization so every local restaurant sees its own name live!
     (function applyBizParam() {
-      const params = new URLSearchParams(window.location.search);
-      const rawBiz = (params.get('biz') || '').trim().slice(0, 64);
+      const rawBiz = (new URLSearchParams(window.location.search).get('biz') || '').trim().slice(0, 64);
       if (!rawBiz) return;
-      document.title = `${rawBiz} — Live Mobile Ordering Preview | Built by Tahidur Rahman`;
+      document.title = `${rawBiz} — Live Mobile Ordering Preview | Tahidur Rahman`;
       document.getElementById('bizHeading').textContent = rawBiz;
-      const banner = document.getElementById('demoBanner');
-      banner.innerHTML = '';
-      const strong = document.createElement('strong');
-      strong.textContent = `CUSTOM PREVIEW FOR ${rawBiz.toUpperCase()}`;
-      banner.appendChild(strong);
-      banner.appendChild(document.createTextNode(' — Built by Tahidur Rahman · 0% Commission Ordering & Reservations'));
+      const b = document.getElementById('demoBanner');
+      b.innerHTML = '';
+      const s = document.createElement('strong');
+      s.textContent = `CUSTOM PREVIEW FOR ${rawBiz.toUpperCase()}`;
+      b.appendChild(s);
+      b.appendChild(document.createTextNode(' — Built by Tahidur Rahman'));
     })();
 
     function showToast(msg) {
       const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.add('show');
+      t.textContent = msg; t.classList.add('show');
       setTimeout(() => t.classList.remove('show'), 3600);
     }
 
     function renderMenu() {
-      const grid = document.getElementById('menuGrid');
       const items = activeCat === 'all' ? MENU : MENU.filter(m => m.cat === activeCat);
-      grid.innerHTML = items.map(m => `
+      document.getElementById('menuGrid').innerHTML = items.map(m => `
         <div class="dish">
-          <div>
-            <div class="dish-top"><h3>${m.name}</h3><span class="price">$${m.price.toFixed(2)}</span></div>
-            <p style="margin-top:6px;">${m.desc}</p>
-          </div>
-          <div class="dish-foot">
-            <span class="tag">${m.tag}</span>
-            <button class="add-btn" onclick="addToCart(${m.id})">+ Add to Order</button>
+          <img class="dish-img" src="${m.img}" alt="${m.name}" loading="lazy" />
+          <div class="dish-body">
+            <div>
+              <div class="dish-top"><h3>${m.name}</h3><span class="price">$${m.price.toFixed(2)}</span></div>
+              <p>${m.desc}</p>
+            </div>
+            <div class="dish-foot">
+              <span class="tag">${m.tag}</span>
+              <button class="add-btn" onclick="addToCart(${m.id})">+ Add</button>
+            </div>
           </div>
         </div>
       `).join('');
@@ -258,39 +268,27 @@
       document.getElementById('cartCount').textContent = `${cart.length} item${cart.length > 1 ? 's' : ''}`;
       document.getElementById('cartTotal').textContent = `$${total.toFixed(2)}`;
       document.getElementById('cartBar').classList.add('show');
-      showToast(`Added "${item.name}" to your order`);
+      showToast(`Added "${item.name}"`);
     }
 
     function bookTable() {
-      const g = document.getElementById('guests').value;
-      const d = document.getElementById('resDate').value || 'today';
-      showToast(`Table confirmed for ${g} on ${d} at ${selectedTime}! (Demo)`);
+      showToast(`Table confirmed for ${document.getElementById('guests').value} at ${selectedTime}! (Demo)`);
     }
 
     function checkout() {
       const total = cart.reduce((s, x) => s + x.price, 0);
       showToast(`Demo order placed ($${total.toFixed(2)}) — ready in 20 mins!`);
-      cart = [];
-      document.getElementById('cartBar').classList.remove('show');
+      cart = []; document.getElementById('cartBar').classList.remove('show');
     }
 
-    document.querySelectorAll('.tab').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        activeCat = btn.dataset.cat;
-        renderMenu();
-      });
-    });
-
-    document.querySelectorAll('.time-pill').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.time-pill').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        selectedTime = btn.textContent;
-      });
-    });
-
+    document.querySelectorAll('.tab').forEach(btn => btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active'); activeCat = btn.dataset.cat; renderMenu();
+    }));
+    document.querySelectorAll('.slot').forEach(btn => btn.addEventListener('click', () => {
+      document.querySelectorAll('.slot').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active'); selectedTime = btn.textContent;
+    }));
     renderMenu();
   </script>
 </body>
