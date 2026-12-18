@@ -3,110 +3,163 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aura Studio — Modern Online Booking Experience | Built by Tahidur Rahman</title>
+  <title>24/7 AI Receptionist &amp; Instant Booking System — Live Interactive Demo | Tahidur Rahman</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #F6F6F3;
-      --surface: #FFFFFF;
-      --ink: #111111;
-      --muted: #64676E;
-      --border: #E5E5E0;
-      --accent: #0F766E;
-      --accent-soft: #CCFBF1;
+      --bg: #07090F;
+      --surface: #0F131E;
+      --surface-2: #161C2C;
+      --border: rgba(255, 255, 255, 0.09);
+      --ink: #F8FAFC;
+      --muted: #94A3B8;
+      --accent: #38BDF8;
+      --emerald: #34D399;
+      --violet: #A78BFA;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.55; padding-bottom: 70px; -webkit-font-smoothing: antialiased; }
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(700px circle at 12% 8%, rgba(56, 189, 248, 0.12), transparent 55%),
+        radial-gradient(600px circle at 88% 20%, rgba(167, 139, 250, 0.11), transparent 55%),
+        var(--bg);
+      color: var(--ink); line-height: 1.55; padding-bottom: 72px; -webkit-font-smoothing: antialiased;
+    }
     h1, h2, h3 { font-family: "Plus Jakarta Sans", sans-serif; letter-spacing: -0.025em; }
     .top-bar {
-      position: sticky; top: 0; z-index: 80;
-      background: rgba(17, 17, 17, 0.92); backdrop-filter: blur(14px); color: #fff;
-      padding: 10px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; font-size: 12.5px;
+      position: sticky; top: 0; z-index: 90;
+      background: rgba(7, 9, 15, 0.88); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border); padding: 10px 20px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; font-size: 12.5px;
     }
-    .top-bar strong { color: #5EEAD4; }
+    .top-bar strong { color: var(--emerald); }
     .top-cta {
-      background: #14B8A6; color: #042F2E; font-weight: 700; text-decoration: none;
-      padding: 7px 15px; border-radius: 999px; font-size: 12px; white-space: nowrap;
+      background: linear-gradient(90deg, #34D399, #38BDF8); color: #05131A; font-weight: 800;
+      text-decoration: none; padding: 7px 16px; border-radius: 999px; font-size: 12px; white-space: nowrap;
     }
-    .wrap { max-width: 1080px; margin: 0 auto; padding: 24px 22px; }
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 26px 20px; }
 
-    /* HERO BANNER */
+    /* HERO */
     .hero {
-      border-radius: 28px; overflow: hidden; border: 1px solid var(--border);
-      background:
-        linear-gradient(95deg, rgba(17, 17, 17, 0.90) 42%, rgba(17, 17, 17, 0.40) 100%),
-        url("https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1400&q=80") center/cover no-repeat;
-      color: #fff; padding: 48px 42px; margin-bottom: 24px;
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px;
+      display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 26px; align-items: center; margin-bottom: 28px;
     }
-    @media (max-width: 760px) { .hero { padding: 30px 22px; } }
-    .pill {
-      display: inline-block; background: rgba(20, 184, 166, 0.22); border: 1px solid rgba(94, 234, 212, 0.4);
-      color: #5EEAD4; font-size: 12px; font-weight: 600; padding: 5px 12px; border-radius: 999px; margin-bottom: 12px;
+    @media (max-width: 900px) { .hero { grid-template-columns: 1fr; } }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(52, 211, 153, 0.12); border: 1px solid rgba(52, 211, 153, 0.35);
+      color: var(--emerald); font-size: 12px; font-weight: 700; padding: 5px 13px; border-radius: 999px; margin-bottom: 16px;
     }
-    .hero h1 { font-size: clamp(30px, 4.5vw, 48px); line-height: 1.06; margin-bottom: 10px; }
-    .hero p { color: #D1D5DB; font-size: 15px; max-width: 520px; }
-    .back-btn {
-      background: rgba(255,255,255,0.12); color: #fff; text-decoration: none; font-weight: 600; font-size: 13px;
-      padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.2); backdrop-filter: blur(10px);
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 10px var(--emerald); }
+    .hero h1 { font-size: clamp(32px, 4.6vw, 52px); line-height: 1.05; margin-bottom: 14px; }
+    .hero h1 span { background: linear-gradient(90deg, #38BDF8, #34D399); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p { color: var(--muted); font-size: 15.5px; margin-bottom: 22px; max-width: 520px; }
+    .proof-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 22px; }
+    .proof-box {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 13px 14px;
     }
-
-    /* BOOKING WORKSPACE */
-    .grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 22px; align-items: start; }
-    @media (max-width: 840px) { .grid { grid-template-columns: 1fr; } }
-    .panel {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 26px;
-      box-shadow: 0 8px 28px rgba(17,17,17,0.04);
-    }
-    .panel h2 { font-size: 18px; margin-bottom: 16px; }
-    .svc {
-      border: 1.5px solid var(--border); border-radius: 16px; padding: 16px 18px; margin-bottom: 12px;
-      display: flex; justify-content: space-between; align-items: center; gap: 14px; cursor: pointer;
-      transition: all .16s ease;
-    }
-    .svc:hover { border-color: #99F6E4; transform: translateY(-1px); }
-    .svc.active { border-color: var(--accent); background: #F0FDFA; box-shadow: 0 4px 16px rgba(15, 118, 110, 0.08); }
-    .svc h3 { font-size: 15px; margin-bottom: 3px; }
-    .svc p { font-size: 13px; color: var(--muted); }
-    .svc-price { font-family: "Plus Jakarta Sans", sans-serif; font-weight: 800; font-size: 17px; color: var(--accent); white-space: nowrap; }
-
-    .field { margin-bottom: 14px; }
-    .field label { display: block; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 6px; }
-    .field input, .field select {
-      width: 100%; border: 1px solid var(--border); border-radius: 12px; padding: 11px 13px;
-      font-size: 14px; font-family: inherit; background: var(--bg); color: var(--ink); outline: none;
-    }
-    .field input:focus, .field select:focus { border-color: var(--accent); background: #fff; }
-    .slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
-    .slot {
-      border: 1px solid var(--border); background: var(--bg); border-radius: 10px; padding: 9px 6px;
-      font-size: 12.5px; font-weight: 600; cursor: pointer; color: var(--ink);
-    }
-    .slot.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .summary {
-      background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px;
-      font-size: 13.5px; margin-bottom: 16px;
-    }
+    .proof-box strong { display: block; font-size: 19px; color: #fff; font-family: "Plus Jakarta Sans", sans-serif; }
+    .proof-box span { font-size: 11.5px; color: var(--muted); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
     .btn {
-      width: 100%; border: none; border-radius: 999px; padding: 13px 18px; font-size: 14.5px; font-weight: 700;
-      cursor: pointer; background: var(--ink); color: #fff; font-family: inherit;
-      transition: background .16s ease;
+      border: none; cursor: pointer; font-weight: 700; font-size: 13.5px; font-family: inherit;
+      padding: 12px 20px; border-radius: 999px; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
     }
-    .btn:hover { background: var(--accent); }
+    .btn-primary { background: #fff; color: #07090F; }
+    .btn-ghost { background: var(--surface); color: #fff; border: 1px solid var(--border); }
+
+    /* LIVE AI RECEPTIONIST CHAT DEMO */
+    .ai-phone {
+      background: var(--surface); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 26px;
+      overflow: hidden; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55); display: flex; flex-direction: column;
+    }
+    .ai-head {
+      background: var(--surface-2); padding: 14px 18px; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .ai-id { display: flex; align-items: center; gap: 10px; }
+    .ai-avatar {
+      width: 36px; height: 36px; border-radius: 12px;
+      background: linear-gradient(135deg, #38BDF8, #34D399); color: #05131A;
+      display: grid; place-items: center; font-weight: 800; font-size: 15px;
+    }
+    .ai-id strong { display: block; font-size: 14px; }
+    .ai-id span { font-size: 11.5px; color: var(--emerald); }
+    .ai-tag { font-size: 11px; color: var(--accent); background: rgba(56,189,248,0.12); padding: 4px 10px; border-radius: 999px; font-weight: 600; }
+    .chat-log {
+      padding: 16px; height: 270px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;
+      background: rgba(7, 9, 15, 0.55);
+    }
+    .msg { max-width: 86%; padding: 10px 14px; border-radius: 15px; font-size: 13.2px; line-height: 1.48; }
+    .msg.bot { background: var(--surface-2); border: 1px solid var(--border); align-self: flex-start; border-bottom-left-radius: 4px; }
+    .msg.user { background: linear-gradient(135deg, #0284C7, #0D9488); color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
+    .quick-asks {
+      padding: 10px 14px; display: flex; flex-wrap: wrap; gap: 6px; border-top: 1px solid var(--border); background: var(--surface);
+    }
+    .q-chip {
+      background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: #E2E8F0;
+      font-size: 11.5px; padding: 6px 11px; border-radius: 999px; cursor: pointer; font-family: inherit;
+    }
+    .q-chip:hover { border-color: var(--accent); color: var(--accent); }
+    .chat-input {
+      display: flex; gap: 8px; padding: 12px 14px; border-top: 1px solid var(--border); background: var(--surface-2);
+    }
+    .chat-input input {
+      flex: 1; background: var(--bg); border: 1px solid var(--border); color: #fff;
+      padding: 10px 14px; border-radius: 999px; font-size: 13px; font-family: inherit; outline: none;
+    }
+    .chat-input button {
+      background: var(--emerald); color: #05131A; border: none; border-radius: 999px;
+      padding: 0 18px; font-weight: 800; font-size: 13px; cursor: pointer;
+    }
+
+    /* LOWER 2-COL: ROI CALCULATOR + INSTANT BOOKING */
+    .lower { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    @media (max-width: 860px) { .lower { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 26px;
+    }
+    .card h2 { font-size: 20px; margin-bottom: 6px; }
+    .card .sub { font-size: 13.5px; color: var(--muted); margin-bottom: 18px; }
+    .slider-grp { margin-bottom: 16px; }
+    .slider-lbl { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; }
+    .slider-lbl strong { color: var(--accent); }
+    input[type="range"] { width: 100%; accent-color: #34D399; cursor: pointer; }
+    .roi-result {
+      background: linear-gradient(135deg, rgba(52,211,153,0.12), rgba(56,189,248,0.12));
+      border: 1px solid rgba(52,211,153,0.35); border-radius: 16px; padding: 18px; text-align: center; margin-top: 14px;
+    }
+    .roi-result .big { font-family: "Plus Jakarta Sans", sans-serif; font-size: 36px; font-weight: 800; color: var(--emerald); }
+    .roi-result span { font-size: 12.5px; color: #CBD5E1; }
+
+    .svc-item {
+      border: 1px solid var(--border); border-radius: 14px; padding: 12px 15px; margin-bottom: 9px;
+      display: flex; justify-content: space-between; align-items: center; cursor: pointer; background: rgba(255,255,255,0.02);
+    }
+    .svc-item.active { border-color: var(--emerald); background: rgba(52,211,153,0.08); }
+    .svc-item strong { display: block; font-size: 14px; }
+    .svc-item span { font-size: 12px; color: var(--muted); }
+    .svc-p { font-weight: 800; color: var(--emerald); font-size: 15px; }
+    .slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0 14px; }
+    .slot {
+      background: var(--bg); border: 1px solid var(--border); color: #E2E8F0; border-radius: 10px;
+      padding: 8px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .slot.active { background: var(--accent); color: #05131A; border-color: var(--accent); }
     .toast {
-      position: fixed; top: 64px; right: 18px; z-index: 90;
-      background: #111; color: #fff; border: 1px solid #14B8A6;
-      padding: 13px 18px; border-radius: 12px; font-size: 13.5px; font-weight: 600; display: none; max-width: 340px;
+      position: fixed; top: 64px; right: 18px; z-index: 95;
+      background: #064E3B; color: #ECFDF5; border: 1px solid #34D399;
+      padding: 12px 16px; border-radius: 12px; font-size: 13.5px; font-weight: 600; display: none; max-width: 340px;
     }
     .toast.show { display: block; }
   </style>
 </head>
 <body>
   <div class="top-bar">
-    <div id="demoBanner"><strong>LIVE BOOKING PREVIEW</strong> — Built by <a href="https://tahidur-rahman.github.io" style="color:#fff;text-decoration:underline;">Tahidur Rahman</a></div>
-    <a class="top-cta" href="https://tahidur-rahman.github.io/#book">Book a Free 10-Min Call →</a>
+    <div id="demoBanner"><strong>LIVE AI RECEPTIONIST DEMO</strong> — Built by <a href="https://tahidur-rahman.github.io" style="color:#fff;text-decoration:underline;">Tahidur Rahman</a></div>
+    <a class="top-cta" href="https://tahidur-rahman.github.io/#book">Get This Free For 7 Days · Book 10-Min Call →</a>
   </div>
 
   <div id="toast" class="toast"></div>
@@ -114,102 +167,178 @@
   <div class="wrap">
     <section class="hero">
       <div>
-        <div class="pill">● 24/7 Mobile Booking · Automated SMS Reminders</div>
-        <h1 id="bizHeading">Aura Studio &amp; Wellness</h1>
-        <p>Clients pick a service, choose their preferred specialist and time, and confirm in 15 seconds — zero phone tag, fewer no-shows.</p>
+        <div class="badge"><span class="dot"></span> 24/7 AI Receptionist + Missed-Call Text-Back + Auto-Booking</div>
+        <h1>Never miss another booking at <span id="bizHeading">Your Business</span>.</h1>
+        <p>When clients call or visit your site after hours, this custom AI Receptionist replies in 5 seconds, answers pricing &amp; availability, books appointments straight into your calendar, and sends automated SMS reminders + Google review links.</p>
+        <div class="proof-row">
+          <div class="proof-box"><strong>&lt; 5 sec</strong><span>Instant AI Response</span></div>
+          <div class="proof-box"><strong>24 / 7</strong><span>Books While You Sleep</span></div>
+          <div class="proof-box"><strong>+35%</strong><span>Fewer No-Shows</span></div>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="https://tahidur-rahman.github.io/#book">Test Free On Your Site (7 Days) →</a>
+          <a class="btn btn-ghost" href="https://tahidur-rahman.github.io">← Tahidur's Portfolio</a>
+        </div>
       </div>
-      <a class="back-btn" href="https://tahidur-rahman.github.io">← Tahidur's Portfolio</a>
+
+      <!-- INTERACTIVE LIVE AI RECEPTIONIST -->
+      <div class="ai-phone">
+        <div class="ai-head">
+          <div class="ai-id">
+            <div class="ai-avatar">AI</div>
+            <div>
+              <strong id="botTitle">Aura Studio AI Receptionist</strong>
+              <span>● Online now · Replies in 2 seconds</span>
+            </div>
+          </div>
+          <span class="ai-tag">Try It Live</span>
+        </div>
+        <div class="chat-log" id="chatLog"></div>
+        <div class="quick-asks">
+          <button class="q-chip" onclick="askBot('What are your prices?')">💰 Prices?</button>
+          <button class="q-chip" onclick="askBot('Do you have any slot tomorrow afternoon?')">📅 Tomorrow afternoon?</button>
+          <button class="q-chip" onclick="askBot('Book me for 2:30 PM tomorrow')">✅ Book 2:30 PM</button>
+          <button class="q-chip" onclick="askBot('What are your hours?')">🕒 Hours?</button>
+        </div>
+        <form class="chat-input" onsubmit="sendChat(event)">
+          <input id="chatTxt" type="text" placeholder="Ask anything or type 'Book tomorrow 3pm'..." />
+          <button type="submit">Send</button>
+        </form>
+      </div>
     </section>
 
-    <div class="grid">
-      <div class="panel">
-        <h2>1. Select Service</h2>
-        <div id="serviceList"></div>
+    <section class="lower">
+      <div class="card">
+        <h2>Missed-Booking Revenue Calculator</h2>
+        <div class="sub">See how much extra monthly revenue a 24/7 AI Receptionist + auto-booking widget recovers for <span id="roiBiz">your business</span>.</div>
+        <div class="slider-grp">
+          <div class="slider-lbl"><span>Missed calls / after-hours inquiries per week</span><strong id="missedVal">8 / week</strong></div>
+          <input id="missedRange" type="range" min="2" max="25" value="8" oninput="calcROI()" />
+        </div>
+        <div class="slider-grp">
+          <div class="slider-lbl"><span>Average client appointment value</span><strong id="avgVal">$95</strong></div>
+          <input id="avgRange" type="range" min="35" max="350" step="5" value="95" oninput="calcROI()" />
+        </div>
+        <div class="roi-result">
+          <div style="font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#94A3B8;margin-bottom:4px;">Estimated Recovered Revenue</div>
+          <div class="big" id="roiOut">+$3,040 / mo</div>
+          <span>Plus automated 5-star Google review requests after every visit.</span>
+        </div>
       </div>
 
-      <div class="panel">
-        <h2>2. Choose Date &amp; Time</h2>
-        <div class="field">
-          <label>Specialist</label>
-          <select id="staff">
-            <option>First Available Specialist</option>
-            <option>Maya Lin — Senior Specialist</option>
-            <option>Elena Brooks — Lead Stylist</option>
-          </select>
+      <div class="card">
+        <h2>1-Tap Instant Calendar Booking</h2>
+        <div class="sub">Connected directly to the AI Receptionist above — clients can book in chat or in 2 taps below.</div>
+        <div id="svcList"></div>
+        <div class="slots">
+          <button class="slot active" type="button">10:00 AM</button>
+          <button class="slot" type="button">1:30 PM</button>
+          <button class="slot" type="button">2:30 PM</button>
+          <button class="slot" type="button">4:00 PM</button>
+          <button class="slot" type="button">5:15 PM</button>
+          <button class="slot" type="button">6:00 PM</button>
         </div>
-        <div class="field">
-          <label>Date</label>
-          <input type="date" id="bookDate" />
-        </div>
-        <div class="field">
-          <label>Available Time Slots</label>
-          <div class="slots" id="slotGrid">
-            <button class="slot active" type="button">9:30 AM</button>
-            <button class="slot" type="button">11:00 AM</button>
-            <button class="slot" type="button">1:15 PM</button>
-            <button class="slot" type="button">2:45 PM</button>
-            <button class="slot" type="button">4:00 PM</button>
-            <button class="slot" type="button">5:30 PM</button>
-          </div>
-        </div>
-        <div class="summary" id="summaryBox"></div>
-        <button class="btn" onclick="confirmBooking()">Confirm Appointment →</button>
+        <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="bookNow()">Confirm Instant Booking →</button>
       </div>
-    </div>
+    </section>
   </div>
 
   <script>
-    const SERVICES = [
-      { id: 1, name: 'Signature Session / Treatment', dur: '60 mins', price: 120, desc: 'Full-length signature appointment with instant calendar & SMS confirmation.' },
-      { id: 2, name: 'Initial Consultation & Assessment', dur: '45 mins', price: 75, desc: '1-on-1 evaluation, personalized plan, and digital follow-up notes.' },
-      { id: 3, name: 'Express Refresh / Maintenance', dur: '30 mins', price: 55, desc: 'Quick follow-up visit designed for returning clients.' },
-      { id: 4, name: 'Monthly Care Membership (4x)', dur: 'Monthly', price: 360, desc: 'Recurring Stripe membership with priority booking slots.' }
-    ];
-    let selectedSvc = SERVICES[0], selectedSlot = '9:30 AM';
-    document.getElementById('bookDate').valueAsDate = new Date();
-
-    (function applyBizParam() {
-      const rawBiz = (new URLSearchParams(window.location.search).get('biz') || '').trim().slice(0, 64);
-      if (!rawBiz) return;
-      document.title = `${rawBiz} — Live Online Booking Preview | Tahidur Rahman`;
-      document.getElementById('bizHeading').textContent = rawBiz;
+    const rawBiz = (new URLSearchParams(window.location.search).get('biz') || '').trim().slice(0, 56);
+    const bizName = rawBiz || 'Aura Studio';
+    if (rawBiz) {
+      document.title = `${bizName} — 24/7 AI Receptionist Preview | Tahidur Rahman`;
+      document.getElementById('bizHeading').textContent = bizName;
+      document.getElementById('botTitle').textContent = `${bizName} AI Receptionist`;
+      document.getElementById('roiBiz').textContent = bizName;
       const b = document.getElementById('demoBanner');
       b.innerHTML = '';
       const s = document.createElement('strong');
-      s.textContent = `CUSTOM PREVIEW FOR ${rawBiz.toUpperCase()}`;
+      s.textContent = `CUSTOM AI PREVIEW FOR ${bizName.toUpperCase()}`;
       b.appendChild(s);
-      b.appendChild(document.createTextNode(' — Built by Tahidur Rahman'));
-    })();
+      b.appendChild(document.createTextNode(' — Built by Tahidur Rahman (Free 7-Day Live Trial)'));
+    }
 
-    function renderServices() {
-      document.getElementById('serviceList').innerHTML = SERVICES.map(s => `
-        <div class="svc ${s.id === selectedSvc.id ? 'active' : ''}" onclick="pickService(${s.id})">
-          <div><h3>${s.name}</h3><p>${s.dur} · ${s.desc}</p></div>
-          <div class="svc-price">$${s.price}</div>
+    const log = document.getElementById('chatLog');
+    function addMsg(txt, who) {
+      const div = document.createElement('div');
+      div.className = `msg ${who}`;
+      div.textContent = txt;
+      log.appendChild(div);
+      log.scrollTop = log.scrollHeight;
+    }
+
+    addMsg(`Hi! Welcome to ${bizName} 👋 I'm your 24/7 AI Receptionist. Ask about our services, pricing, or tell me a day & time and I'll lock in your appointment right now.`, 'bot');
+
+    function botReply(q) {
+      const low = q.toLowerCase();
+      if (low.includes('price') || low.includes('cost') || low.includes('much')) {
+        return `At ${bizName}, our Signature Session is $120 (60 min), Consultation is $75 (45 min), and Express Refresh is $55 (30 min). Would you like me to reserve a spot for you?`;
+      }
+      if (low.includes('book') || low.includes('2:30') || low.includes('3pm') || low.includes('confirm')) {
+        return `Done! ✅ I've tentatively held tomorrow at 2:30 PM at ${bizName}. In a live setup, I automatically sync this to your Google/Square Calendar and text the client an SMS reminder 2 hours before.`;
+      }
+      if (low.includes('tomorrow') || low.includes('slot') || low.includes('available') || low.includes('open')) {
+        return `Yes! We have openings tomorrow at 10:00 AM, 1:30 PM, 2:30 PM, and 4:00 PM. Just tap "Book 2:30 PM" or tell me which time works best!`;
+      }
+      if (low.includes('hour') || low.includes('time')) {
+        return `${bizName} is open Mon–Sat 9:00 AM – 7:00 PM. Even when the team is busy or closed, I answer messages and book appointments 24/7.`;
+      }
+      return `Great question! For ${bizName}, I can answer FAQs, check live availability, book appointments, and even text back missed phone calls automatically. Want to test booking a slot right now?`;
+    }
+
+    function askBot(text) {
+      addMsg(text, 'user');
+      setTimeout(() => addMsg(botReply(text), 'bot'), 350);
+    }
+
+    function sendChat(e) {
+      e.preventDefault();
+      const inp = document.getElementById('chatTxt');
+      const v = inp.value.trim();
+      if (!v) return;
+      inp.value = '';
+      askBot(v);
+    }
+
+    const SVCS = [
+      { id: 1, name: 'Signature Session', dur: '60 mins', price: 120 },
+      { id: 2, name: 'Initial Consultation', dur: '45 mins', price: 75 },
+      { id: 3, name: 'Express Refresh', dur: '30 mins', price: 55 }
+    ];
+    let selSvc = SVCS[0], selSlot = '10:00 AM';
+
+    function renderSvcs() {
+      document.getElementById('svcList').innerHTML = SVCS.map(s => `
+        <div class="svc-item ${s.id === selSvc.id ? 'active' : ''}" onclick="pickSvc(${s.id})">
+          <div><strong>${s.name}</strong><span>${s.dur} · Instant SMS Reminder</span></div>
+          <div class="svc-p">$${s.price}</div>
         </div>
       `).join('');
-      updateSummary();
     }
+    function pickSvc(id) { selSvc = SVCS.find(x => x.id === id); renderSvcs(); }
+    document.querySelectorAll('.slot').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('.slot').forEach(x => x.classList.remove('active'));
+      b.classList.add('active'); selSlot = b.textContent;
+    }));
 
-    function pickService(id) { selectedSvc = SERVICES.find(s => s.id === id); renderServices(); }
-    function updateSummary() {
-      const d = document.getElementById('bookDate').value || 'Selected Date';
-      const st = document.getElementById('staff').value;
-      document.getElementById('summaryBox').innerHTML = `<strong>${selectedSvc.name}</strong> ($${selectedSvc.price})<br/><span style="color:var(--muted);">${d} at ${selectedSlot} · ${st}</span>`;
-    }
-    function confirmBooking() {
+    function bookNow() {
       const t = document.getElementById('toast');
-      t.textContent = `Confirmed: ${selectedSvc.name} at ${selectedSlot}! (Demo)`;
+      t.textContent = `Booked ${selSvc.name} at ${bizName} (${selSlot}) + SMS reminder queued!`;
       t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 3600);
     }
 
-    document.querySelectorAll('.slot').forEach(btn => btn.addEventListener('click', () => {
-      document.querySelectorAll('.slot').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active'); selectedSlot = btn.textContent; updateSummary();
-    }));
-    document.getElementById('bookDate').addEventListener('change', updateSummary);
-    document.getElementById('staff').addEventListener('change', updateSummary);
-    renderServices();
+    function calcROI() {
+      const m = +document.getElementById('missedRange').value;
+      const a = +document.getElementById('avgRange').value;
+      document.getElementById('missedVal').textContent = `${m} / week`;
+      document.getElementById('avgVal').textContent = `$${a}`;
+      const monthly = Math.round(m * a * 4);
+      document.getElementById('roiOut').textContent = `+$${monthly.toLocaleString()} / mo`;
+    }
+
+    renderSvcs();
+    calcROI();
   </script>
 </body>
 </html>
